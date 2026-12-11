@@ -456,6 +456,8 @@ footer img{width:120px;margin:0 auto 8px}
 @keyframes fall{0%{opacity:0;transform:translate3d(0,0,0) rotate(var(--r0))}10%{opacity:var(--o)}90%{opacity:var(--o)}100%{opacity:0;transform:translate3d(var(--dx),calc(100vh + 120px),0) rotate(var(--r1))}}
 .fth.f2{-webkit-mask:url(img/m-feather2.svg) center/contain no-repeat;mask:url(img/m-feather2.svg) center/contain no-repeat;background:linear-gradient(160deg,#fff,#d9c8f5)}
 .fth.w{-webkit-mask:none;mask:none;background:url(img/m-wing.svg) center/contain no-repeat;filter:brightness(1.4) saturate(.45) drop-shadow(0 0 5px rgba(217,200,245,.95))}
+html.opn main,html.opn .sky,html.opn .glow,html.opn header.top,html.opn nav.bar,html.opn #fall{visibility:hidden}
+.op .fth{filter:none}
 .op{--ww:min(46vw,330px)}
 .fallbox{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .op .fallbox{position:absolute;z-index:0}
@@ -482,13 +484,14 @@ function splitTxt(el){var t=el.textContent;el.textContent='';[].forEach.call(t,f
   var seen=false;
   if(seen){op.style.display='none';setTimeout(function(){window.__play&&window.__play()},0)}else{
     function mk(id,n,f){var c=document.getElementById(id);for(var i=0;i<n;i++){var e=document.createElement('i');e.style.cssText=f(i);c.appendChild(e)}}
-    mk('opst',90,function(){var z=1+r()*3;return 'left:'+(r()*100).toFixed(1)+'%;top:'+(r()*100).toFixed(1)+'%;width:'+z.toFixed(1)+'px;height:'+z.toFixed(1)+'px;animation-delay:'+(r()*3).toFixed(2)+'s;animation-duration:'+(2+r()*2.5).toFixed(1)+'s'});
-    mk('opdust',34,function(){var z=4+r()*9;return 'left:'+(r()*100).toFixed(1)+'%;width:'+z.toFixed(1)+'px;height:'+z.toFixed(1)+'px;--dx:'+((r()-.5)*90).toFixed(0)+'px;animation-delay:'+(1+r()*6).toFixed(2)+'s;animation-duration:'+(5+r()*5).toFixed(1)+'s'});
-    mk('opms',5,function(i){return 'left:'+(r()*60).toFixed(0)+'%;top:'+(r()*35).toFixed(0)+'%;animation-delay:'+(.3+i*.9).toFixed(1)+'s'});
+    mk('opst',50,function(){var z=1+r()*3;return 'left:'+(r()*100).toFixed(1)+'%;top:'+(r()*100).toFixed(1)+'%;width:'+z.toFixed(1)+'px;height:'+z.toFixed(1)+'px;animation-delay:'+(r()*3).toFixed(2)+'s;animation-duration:'+(2+r()*2.5).toFixed(1)+'s'});
+    mk('opdust',14,function(){var z=4+r()*9;return 'left:'+(r()*100).toFixed(1)+'%;width:'+z.toFixed(1)+'px;height:'+z.toFixed(1)+'px;--dx:'+((r()-.5)*90).toFixed(0)+'px;animation-delay:'+(1+r()*6).toFixed(2)+'s;animation-duration:'+(5+r()*5).toFixed(1)+'s'});
+    mk('opms',3,function(i){return 'left:'+(r()*60).toFixed(0)+'%;top:'+(r()*35).toFixed(0)+'%;animation-delay:'+(.3+i*.9).toFixed(1)+'s'});
     mk('opsp',16,function(i){var a=i/16*Math.PI*2,d=110+r()*110;return '--x:'+(Math.cos(a)*d).toFixed(0)+'px;--y:'+(Math.sin(a)*d*.7).toFixed(0)+'px;animation-delay:'+(5.1+r()*.3).toFixed(2)+'s'});
     mk('opbb',12,function(){var z=18+r()*52;return 'left:'+(r()*100).toFixed(1)+'%;width:'+z.toFixed(0)+'px;height:'+z.toFixed(0)+'px;--dx:'+((r()-.5)*120).toFixed(0)+'px;animation-delay:'+(4.0+r()*5).toFixed(2)+'s;animation-duration:'+(8+r()*6).toFixed(1)+'s'});
+    document.documentElement.classList.add('opn');
     document.documentElement.style.overflow='hidden';
-    var done=false;function go(){if(done)return;done=true;op.classList.add('out');document.documentElement.style.overflow='';try{sessionStorage.setItem('opSeen','1')}catch(e){}setTimeout(function(){window.__play&&window.__play()},450);setTimeout(function(){op.style.display='none'},1400)}
+    var done=false;function go(){if(done)return;done=true;document.documentElement.classList.remove('opn');op.classList.add('out');document.documentElement.style.overflow='';try{sessionStorage.setItem('opSeen','1')}catch(e){}setTimeout(function(){window.__play&&window.__play()},450);setTimeout(function(){op.style.display='none'},1400)}
     op.addEventListener('click',go)}
 })();
 (function(){
@@ -610,7 +613,7 @@ function mkFeathers(box,n,seed){
 }
 (function(){
   mkFeathers(document.getElementById('fall'),12,7);
-  var ob=document.getElementById('opfall');if(ob)mkFeathers(ob,16,11);
+  var ob=document.getElementById('opfall');if(ob)mkFeathers(ob,9,11);
   var tr=document.getElementById('optr');
   if(tr){var pts=[[88,6,25],[75,12,-20],[84,21,25],[69,27,-20],[77,35,25],[62,41,-20],[66,49,25]];
     pts.forEach(function(q,i){var e=document.createElement('i');e.className='pw';e.style.cssText='left:'+q[0]+'%;top:'+q[1]+'%;--a:'+q[2]+'deg;animation-delay:'+(4.3+i*.2).toFixed(2)+'s,7.2s';tr.appendChild(e)})}
