@@ -473,7 +473,7 @@ function splitTxt(el){var t=el.textContent;el.textContent='';[].forEach.call(t,f
 (function(){
   var op=document.getElementById('op'),sd=3;
   function r(){sd=(sd*9301+49297)%233280;return sd/233280}
-  var seen=false;try{seen=sessionStorage.getItem('opSeen')==='1'}catch(e){}
+  var seen=false;
   if(seen){op.style.display='none';setTimeout(function(){window.__play&&window.__play()},0)}else{
     function mk(id,n,f){var c=document.getElementById(id);for(var i=0;i<n;i++){var e=document.createElement('i');e.style.cssText=f(i);c.appendChild(e)}}
     mk('opst',90,function(){var z=1+r()*3;return 'left:'+(r()*100).toFixed(1)+'%;top:'+(r()*100).toFixed(1)+'%;width:'+z.toFixed(1)+'px;height:'+z.toFixed(1)+'px;animation-delay:'+(r()*3).toFixed(2)+'s;animation-duration:'+(2+r()*2.5).toFixed(1)+'s'});
