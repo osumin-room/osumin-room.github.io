@@ -389,7 +389,6 @@ footer img{width:120px;margin:0 auto 8px}
 <div class="sp" id="opsp" aria-hidden="true"></div>
 <i class="owg l" aria-hidden="true"></i><i class="owg r" aria-hidden="true"></i><img class="lg" src="img/logo.webp" alt="おすみん">
 <div class="row"><img src="img/mascot.webp" alt=""><img src="img/cat.webp" alt=""><img src="img/goth.webp" alt=""><img src="img/devil.webp" alt=""></div>
-<div class="sx" id="opsx" aria-hidden="true">Mirrativで配信しています</div>
 <div class="tp">TAP TO ENTER</div>
 </div>
 <style>
@@ -442,7 +441,7 @@ footer img{width:120px;margin:0 auto 8px}
 <script>
 function splitTxt(el){var t=el.textContent;el.textContent='';[].forEach.call(t,function(c,i){var sp=document.createElement('span');sp.textContent=c;sp.style.setProperty('--i',i);el.appendChild(sp)})}
 (function(){
-  var op=document.getElementById('op'),sd=3;splitTxt(document.getElementById('opsx'));
+  var op=document.getElementById('op'),sd=3;
   function r(){sd=(sd*9301+49297)%233280;return sd/233280}
   var seen=false;try{seen=sessionStorage.getItem('opSeen')==='1'}catch(e){}
   if(seen){op.style.display='none';setTimeout(function(){window.__play&&window.__play()},0)}else{
