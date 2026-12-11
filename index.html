@@ -69,13 +69,18 @@ setTimeout(function(){try{i.focus()}catch(x){}},300)})();
 .glow.a{width:70vw;height:70vw;left:-25vw;top:20vh;background:#8f6fe0}
 .glow.b{width:60vw;height:60vw;right:-25vw;top:60vh;background:#d98ad9;opacity:.28}
 header.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;padding:6px 14px;padding-top:calc(6px + env(safe-area-inset-top));background:rgba(36,26,77,.72);backdrop-filter:blur(8px)}
-header.top img{height:32px;width:auto}
+header.top img{height:32px;width:auto;flex:none}
+header.top .tk{flex:1;min-width:0;margin-left:12px;overflow:hidden;white-space:nowrap;font-size:13px;letter-spacing:.06em;color:#e2d4fb;-webkit-mask:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 10px),transparent);mask:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 10px),transparent)}
+header.top .tki{display:inline-block;will-change:transform;animation:tkm var(--tkd,16s) linear infinite}
+header.top .tki span{display:inline-block;padding-right:3em}
+@keyframes tkm{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){header.top .tki{animation:none}header.top .tki span+span{display:none}header.top .tk{text-overflow:ellipsis}}
 main{position:relative;z-index:1;padding-top:calc(88px + env(safe-area-inset-top));overflow-x:clip}
 .tab[hidden]{display:none}
 </style>
 <div class="sky" id="sky" aria-hidden="true"></div>
 <div class="glow a" aria-hidden="true"></div><div class="glow b" aria-hidden="true"></div>
-<header class="top"><img src="img/logo.webp" alt="おすみん"></header>
+<header class="top"><img src="img/logo.webp" alt="おすみん"><div class="tk" id="tk" role="marquee" aria-label="お知らせ"><div class="tki" id="tki"><span id="tkt">ここにお知らせを入力することができます</span></div></div></header>
 
 <main>
 <div class="tab" data-tab="home">
@@ -480,11 +485,13 @@ function splitTxt(el){var t=el.textContent;el.textContent='';[].forEach.call(t,f
     var sc=(d.schedule||[]).filter(function(x){return x&&x.t});
     if(d.notice||sc.length){document.getElementById('news').hidden=false;
       document.getElementById('notice').textContent=d.notice||'';
+      
       document.getElementById('sched').innerHTML=sc.map(function(x){return '<li><b>'+esc(x.d||'')+'</b><span>'+esc(x.t)+'</span></li>'}).join('')}
     if(d.mirrativ){var m=document.getElementById('lm');m.href=d.mirrativ;m.hidden=false}
     if(d.shop){var sh=document.getElementById('ls');sh.href=d.shop;sh.hidden=false}
     if(d.tiktok){var tt=document.getElementById('lt');tt.href=d.tiktok;tt.hidden=false}
     if(d.x)document.getElementById('lx').href=d.x;
+    if(d.notice&&window.__tick)window.__tick(d.notice.trim().replace(/\s*\n+\s*/g,'　／　'));
   }).catch(function(){});
   var ms=document.getElementById('ms');
   ms.addEventListener('click',function(){var b=document.getElementById('mb').value.trim(),r=document.getElementById('mr');if(!b){r.textContent='メッセージを書いてね';return}
@@ -564,6 +571,14 @@ function mkFeathers(box,n,seed){
     function close(){v.pause();v.removeAttribute('src');v.load();m.remove();document.documentElement.style.overflow='';document.removeEventListener('keydown',k)}
     function k(ev){if(ev.key==='Escape')close()}document.addEventListener('keydown',k);
     m.addEventListener('click',function(ev){if(ev.target===m||ev.target.classList.contains('x'))close()})});
+})();
+(function(){
+  var tki=document.getElementById('tki'),t=document.getElementById('tkt');if(!tki||!t)return;
+  window.__tick=function(txt){t.textContent=txt;[].slice.call(tki.querySelectorAll('span')).slice(1).forEach(function(x){x.remove()});
+    var w=t.getBoundingClientRect().width,box=document.getElementById('tk').clientWidth,n=Math.max(2,Math.ceil(box/Math.max(w,1))+1);
+    if(n%2)n++;for(var i=1;i<n;i++){var c=t.cloneNode(true);c.removeAttribute('id');tki.appendChild(c)}
+    tki.style.setProperty('--tkd',Math.max(12,(w*n/2)/45).toFixed(1)+'s')};
+  window.__tick(t.textContent);
 })();
 (function(){
   var hero=document.getElementById('hero'),tag=document.getElementById('htag');splitTxt(tag);
