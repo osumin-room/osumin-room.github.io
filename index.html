@@ -411,15 +411,25 @@ footer img{width:120px;margin:0 auto 8px}
 
 .op .bk{inset:0;overflow:hidden;filter:url(#wob)}
 .op .bk i{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,0) 78%,rgba(235,222,255,.34) 90%,rgba(255,255,255,.1) 96%,rgba(255,255,255,0) 100%);transform:scale(.03);opacity:0;animation:opbk 5.6s cubic-bezier(.22,.5,.35,1) forwards}
-.op .bk b{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:#fff;box-shadow:0 0 18px 6px rgba(217,200,245,.9);opacity:0;animation:opdr 1.2s ease-out forwards}
 @keyframes opbk{0%{transform:scale(.03);opacity:0}8%{opacity:1}100%{transform:scale(1);opacity:0}}
-@keyframes opdr{0%{opacity:0;transform:scale(.3)}30%{opacity:1}100%{opacity:0;transform:scale(2.4)}}
 .op .mist{inset:0;overflow:hidden;pointer-events:none}
 .op .mist i{position:absolute;width:130vmax;height:75vmax;margin:-37vmax 0 0 -65vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(244,236,255,.97),rgba(217,200,245,.6) 55%,rgba(217,200,245,0));filter:blur(16px);opacity:0;animation:opmi 3.6s ease-in-out forwards}
 @keyframes opmi{0%{opacity:0;transform:translate(0,0) scale(.8)}28%{opacity:1}100%{opacity:0;transform:translate(var(--mx),var(--my)) scale(1.15)}}
 .op .bb{inset:0;overflow:hidden;pointer-events:none}
 .op .bb i{position:absolute;bottom:-70px;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 7%,rgba(255,255,255,.3) 20%,rgba(217,200,245,.12) 58%,rgba(183,156,242,.3) 100%);border:1px solid rgba(255,255,255,.55);opacity:0;animation:opbb linear infinite}
 @keyframes opbb{0%{transform:translate(0,0);opacity:0}12%{opacity:.9}86%{opacity:.8}100%{transform:translate(var(--dx),-112vh);opacity:0}}
+.op .aur{inset:0;overflow:hidden;mix-blend-mode:screen;pointer-events:none}
+.op .aur i{position:absolute;width:90vmax;height:90vmax;border-radius:50%;filter:blur(36px);opacity:0;animation:opau 2.5s ease-out forwards,opad 11s ease-in-out infinite alternate}
+.op .aur i:nth-child(1){left:-30vmax;top:-20vmax;background:radial-gradient(closest-side,rgba(190,160,255,.75),rgba(190,160,255,0));animation-delay:4.6s,4.6s}
+.op .aur i:nth-child(2){right:-35vmax;bottom:-25vmax;background:radial-gradient(closest-side,rgba(235,210,255,.7),rgba(235,210,255,0));animation-delay:5.2s,5.2s;animation-direction:normal,alternate-reverse}
+@keyframes opau{to{opacity:.3}}
+@keyframes opad{from{transform:translate(0,0) scale(1)}to{transform:translate(12vmax,8vmax) scale(1.2)}}
+.op .bloom{inset:0;background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.5),rgba(255,255,255,0) 62%);mix-blend-mode:screen;opacity:0;animation:opbl 4.5s ease-in-out 5s infinite alternate;pointer-events:none}
+@keyframes opbl{from{opacity:0}to{opacity:.22}}
+.op .vg{inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(40,24,90,0) 50%,rgba(40,24,90,.6) 100%);opacity:0;animation:opvg 2s 4.4s ease-out forwards;pointer-events:none}
+@keyframes opvg{to{opacity:1}}
+@keyframes opfl{from{transform:translateY(0) rotate(0) scale(1.01)}to{transform:translateY(-7px) rotate(.5deg) scale(1.035)}}
+.op .bgw{animation:opfl 9s ease-in-out 6.5s infinite alternate}
 .op.out .lg{transition:transform 1.3s ease-in,opacity 1.3s;transform:translate(-50%,-50%) scale(2.2);opacity:0;animation:none}
 @media(prefers-reduced-motion:reduce){.op *{animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
@@ -431,6 +441,7 @@ footer img{width:120px;margin:0 auto 8px}
 <div class="st" id="opst" aria-hidden="true"></div><div class="fallbox" id="opfall" aria-hidden="true"></div><div class="optr" id="optr" aria-hidden="true"></div><div class="ms" id="opms" aria-hidden="true"></div><div class="dust" id="opdust" aria-hidden="true"></div>
 <div class="bk" id="opbk" aria-hidden="true"></div>
 <div class="mist" aria-hidden="true"><i style="left:15%;top:30%;--mx:-70%;--my:-25%;animation-delay:3.6s"></i><i style="left:88%;top:55%;--mx:70%;--my:20%;animation-delay:3.8s"></i><i style="left:50%;top:92%;--mx:0%;--my:55%;animation-delay:4.0s"></i></div>
+<div class="aur" aria-hidden="true"><i></i><i></i></div><div class="bloom" aria-hidden="true"></div><div class="vg" aria-hidden="true"></div>
 <div class="bb" id="opbb" aria-hidden="true"></div>
 <div class="halo"></div>
 <div class="sp" id="opsp" aria-hidden="true"></div>
@@ -490,8 +501,8 @@ function splitTxt(el){var t=el.textContent;el.textContent='';[].forEach.call(t,f
     mk('opdust',34,function(){var z=4+r()*9;return 'left:'+(r()*100).toFixed(1)+'%;width:'+z.toFixed(1)+'px;height:'+z.toFixed(1)+'px;--dx:'+((r()-.5)*90).toFixed(0)+'px;animation-delay:'+(1+r()*6).toFixed(2)+'s;animation-duration:'+(5+r()*5).toFixed(1)+'s'});
     mk('opms',5,function(i){return 'left:'+(r()*60).toFixed(0)+'%;top:'+(r()*35).toFixed(0)+'%;animation-delay:'+(.3+i*.9).toFixed(1)+'s'});
     mk('opsp',16,function(i){var a=i/16*Math.PI*2,d=110+r()*110;return '--x:'+(Math.cos(a)*d).toFixed(0)+'px;--y:'+(Math.sin(a)*d*.7).toFixed(0)+'px;animation-delay:'+(5.1+r()*.3).toFixed(2)+'s'});
-    var O=[[50,46,.8,150,4],[27,72,1.9,80,3]];O.forEach(function(o){var bk=document.getElementById('opbk'),d=document.createElement('b');d.style.cssText='left:'+o[0]+'%;top:'+o[1]+'%;animation-delay:'+(o[2]-.15)+'s';bk.appendChild(d);for(var k=0;k<o[4];k++){var z=o[3]*(1-k*.12)*(.94+r()*.12),e=document.createElement('i');e.style.opacity='';e.style.cssText='left:'+o[0]+'%;top:'+o[1]+'%;width:'+z+'vmax;height:'+z+'vmax;margin:'+(-z/2)+'vmax 0 0 '+(-z/2)+'vmax;animation-delay:'+(o[2]+k*.75).toFixed(2)+'s';bk.appendChild(e)}});
-    mk('opbb',14,function(){var z=14+r()*36;return 'left:'+(r()*100).toFixed(1)+'%;width:'+z.toFixed(0)+'px;height:'+z.toFixed(0)+'px;--dx:'+((r()-.5)*120).toFixed(0)+'px;animation-delay:'+(4.0+r()*5).toFixed(2)+'s;animation-duration:'+(8+r()*6).toFixed(1)+'s'});
+    var O=[[50,46,.8,150,4],[27,72,1.9,80,3]];O.forEach(function(o){var bk=document.getElementById('opbk');for(var k=0;k<o[4];k++){var z=o[3]*(1-k*.12)*(.94+r()*.12),e=document.createElement('i');e.style.opacity='';e.style.cssText='left:'+o[0]+'%;top:'+o[1]+'%;width:'+z+'vmax;height:'+z+'vmax;margin:'+(-z/2)+'vmax 0 0 '+(-z/2)+'vmax;animation-delay:'+(o[2]+k*.75).toFixed(2)+'s';bk.appendChild(e)}});
+    mk('opbb',22,function(){var z=18+r()*52;return 'left:'+(r()*100).toFixed(1)+'%;width:'+z.toFixed(0)+'px;height:'+z.toFixed(0)+'px;--dx:'+((r()-.5)*120).toFixed(0)+'px;animation-delay:'+(4.0+r()*5).toFixed(2)+'s;animation-duration:'+(8+r()*6).toFixed(1)+'s'});
     document.documentElement.style.overflow='hidden';
     var done=false;function go(){if(done)return;done=true;op.classList.add('out');document.documentElement.style.overflow='';try{sessionStorage.setItem('opSeen','1')}catch(e){}setTimeout(function(){window.__play&&window.__play()},450);setTimeout(function(){op.style.display='none'},1400)}
     op.addEventListener('click',go)}
