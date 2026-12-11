@@ -581,13 +581,13 @@ function splitTxt(el){var t=el.textContent;el.textContent='';[].forEach.call(t,f
 
 (function(){
   var cv=document.getElementById('opw');if(!cv)return;
-  var W=80,H=Math.max(60,Math.round(W*innerHeight/innerWidth));cv.width=W;cv.height=H;
+  var W=120,H=Math.max(60,Math.round(W*innerHeight/innerWidth));cv.width=W;cv.height=H;
   var cx=cv.getContext('2d'),img=cx.createImageData(W,H),d=img.data,N=W*H,a=new Float32Array(N),b=new Float32Array(N);
   function drop(x,y,r,s){var x0=Math.max(1,Math.floor(x-r*3)),x1=Math.min(W-2,Math.ceil(x+r*3)),y0=Math.max(1,Math.floor(y-r*3)),y1=Math.min(H-2,Math.ceil(y+r*3));
     for(var j=y0;j<=y1;j++)for(var i=x0;i<=x1;i++){var q=((i-x)*(i-x)+(j-y)*(j-y))/(r*r);a[j*W+i]+=s*Math.exp(-q)}}
-  var ev=[[.8,.5,.46,2.4,-1],[1.1,.5,.46,2.4,-.55],[1.4,.5,.46,2.4,-.3],[2.0,.27,.7,1.8,-.7],[2.35,.27,.7,1.8,-.35]],ei=0;
-  var t0=null,acc=0,last=0,C=.2,DMP=.986,stop=false;
-  var E=new Float32Array(N);for(var j0=0;j0<H;j0++)for(var i0=0;i0<W;i0++){var m=Math.min(i0,W-1-i0,j0,H-1-j0);E[j0*W+i0]=m>=10?DMP:DMP*(.82+.18*m/10)}
+  var ev=[[.8,.5,.46,4,-1],[1.1,.5,.46,4,-.55],[1.4,.5,.46,4,-.3],[2.0,.27,.7,3,-.7],[2.35,.27,.7,3,-.35]],ei=0;
+  var t0=null,acc=0,last=0,C=.4,DMP=.988,stop=false;
+  var E=new Float32Array(N);for(var j0=0;j0<H;j0++)for(var i0=0;i0<W;i0++){var m=Math.min(i0,W-1-i0,j0,H-1-j0);E[j0*W+i0]=m>=15?DMP:DMP*(.82+.18*m/15)}
   function step(){var o=b;for(var j=1;j<H-1;j++){var r=j*W;for(var i=1;i<W-1;i++){var k=r+i;o[k]=(2*a[k]-o[k]+C*(a[k-1]+a[k+1]+a[k-W]+a[k+W]-4*a[k]))*E[k]}}b=a;a=o}
   function draw(){for(var j=1;j<H-1;j++)for(var i=1;i<W-1;i++){var k=j*W+i,s=((a[k+1]-a[k-1])+(a[k+W]-a[k-W]))*2.6,p=k*4;
       if(s>0){var al=Math.min(.6,s);d[p]=238;d[p+1]=226;d[p+2]=255;d[p+3]=al*255}else{var al2=Math.min(.45,-s*.9);d[p]=24;d[p+1]=14;d[p+2]=70;d[p+3]=al2*255}}
