@@ -371,16 +371,14 @@ footer img{width:120px;margin:0 auto 8px}
 </nav>
 
 <style>
-.op{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#120c33;cursor:pointer;overflow:hidden;transition:opacity 1s ease-in .35s,visibility 0s 1.35s}
-.op.out{opacity:0;visibility:hidden;pointer-events:none}
+.op{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#120c33;cursor:pointer;overflow:hidden;clip-path:circle(150% at 50% 50%);transition:clip-path 1.3s cubic-bezier(.7,0,.3,1),visibility 0s 1.3s}
+.op.out{clip-path:circle(0% at 50% 46%);visibility:hidden;pointer-events:none}
 .op>*{position:absolute}
-.op .bgw{inset:0;filter:url(#rip);--cw:min(96vw,68vh);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 115'%3E%3Ccircle cx='50' cy='57' r='36' fill='white'/%3E%3Ccircle cx='50' cy='24' r='16' fill='white'/%3E%3Ccircle cx='30' cy='31' r='15' fill='white'/%3E%3Ccircle cx='70' cy='31' r='15' fill='white'/%3E%3Ccircle cx='17' cy='50' r='15' fill='white'/%3E%3Ccircle cx='14' cy='72' r='14' fill='white'/%3E%3Ccircle cx='83' cy='50' r='15' fill='white'/%3E%3Ccircle cx='86' cy='72' r='14' fill='white'/%3E%3Ccircle cx='29' cy='90' r='15' fill='white'/%3E%3Ccircle cx='71' cy='90' r='15' fill='white'/%3E%3Ccircle cx='50' cy='96' r='17' fill='white'/%3E%3C/svg%3E") 50% 46%/var(--cw) auto no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 115'%3E%3Ccircle cx='50' cy='57' r='36' fill='white'/%3E%3Ccircle cx='50' cy='24' r='16' fill='white'/%3E%3Ccircle cx='30' cy='31' r='15' fill='white'/%3E%3Ccircle cx='70' cy='31' r='15' fill='white'/%3E%3Ccircle cx='17' cy='50' r='15' fill='white'/%3E%3Ccircle cx='14' cy='72' r='14' fill='white'/%3E%3Ccircle cx='83' cy='50' r='15' fill='white'/%3E%3Ccircle cx='86' cy='72' r='14' fill='white'/%3E%3Ccircle cx='29' cy='90' r='15' fill='white'/%3E%3Ccircle cx='71' cy='90' r='15' fill='white'/%3E%3Ccircle cx='50' cy='96' r='17' fill='white'/%3E%3C/svg%3E") 50% 46%/var(--cw) auto no-repeat;-webkit-mask-size:0 auto;mask-size:0 auto;animation:opcl 1.9s 3.6s cubic-bezier(.2,1.25,.35,1) forwards}
-@keyframes opcl{from{-webkit-mask-size:0 auto;mask-size:0 auto}to{-webkit-mask-size:var(--cw) auto;mask-size:var(--cw) auto}}
-.op.out .bgw{transform:scale(5);transform-origin:50% 46%;transition:transform 1.3s cubic-bezier(.6,0,.4,1)}
-.op .bgw .bgart,.op .bgw .veil{position:absolute;inset:auto;left:calc(50% - var(--cw)/2);top:calc(46% - var(--cw)*.575);width:var(--cw);height:calc(var(--cw)*1.15)}
-.op .bgw .bgart{object-position:44% 30%}
-.op .bgart{inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 22%;opacity:1;filter:blur(20px) brightness(1.35) saturate(.7);animation:opzoom 12s 3.6s ease-out forwards,opdream 3.2s 3.6s ease-out forwards}
+.op .bgw{inset:0;filter:url(#rip)}
+.op .bgw .bgart{position:absolute}
+.op .bgart{inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 22%;clip-path:circle(0% at 50% 46%);opacity:1;filter:blur(20px) brightness(1.35) saturate(.7);animation:opreveal 2.4s 3.8s cubic-bezier(.3,.7,.2,1) forwards,opzoom 12s 3.8s ease-out forwards,opdream 3.2s 3.8s ease-out forwards}
 @keyframes opdream{to{filter:blur(0) brightness(1) saturate(1)}}
+@keyframes opreveal{to{clip-path:circle(80% at 50% 46%)}}
 @keyframes opzoom{from{transform:scale(1.25)}to{transform:scale(1)}}
 .op .veil{inset:0;background:linear-gradient(180deg,rgba(18,12,51,.25) 0%,rgba(18,12,51,0) 30%,rgba(18,12,51,.15) 55%,rgba(18,12,51,.85) 100%)}
 .op .st{inset:0}
@@ -395,10 +393,10 @@ footer img{width:120px;margin:0 auto 8px}
 .op .halo{left:50%;top:46%;width:min(120vw,760px);aspect-ratio:1;margin:calc(min(120vw,760px)/-2) 0 0 calc(min(120vw,760px)/-2);border-radius:50%;background:radial-gradient(circle,rgba(210,185,255,.55) 0%,rgba(183,156,242,.2) 35%,rgba(183,156,242,0) 68%);opacity:0;animation:ophalo 1.8s 3.6s ease-out forwards,ophp 3.4s 5.5s ease-in-out infinite}
 @keyframes ophalo{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
 @keyframes ophp{0%,100%{opacity:1}50%{opacity:.6}}
-.op .sp{left:50%;top:70%}
+.op .sp{left:50%;top:76%}
 .op .sp i{position:absolute;width:12px;height:12px;margin:-6px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 6px #d9c8f5);opacity:0;animation:opsp 1.5s 5.1s ease-out forwards}
 @keyframes opsp{0%{opacity:0;transform:translate(0,0) scale(.3) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.6) rotate(200deg)}}
-.op .lg{left:50%;top:70%;width:min(54vw,270px);transform:translate(-50%,-50%) scale(.6);opacity:0;filter:blur(14px);animation:oplg 1.4s 4.9s cubic-bezier(.2,1.3,.3,1) forwards,oplf 4s 6.3s ease-in-out infinite}
+.op .lg{left:50%;top:76%;width:min(54vw,270px);transform:translate(-50%,-50%) scale(.6);opacity:0;filter:blur(14px);animation:oplg 1.4s 4.9s cubic-bezier(.2,1.3,.3,1) forwards,oplf 4s 6.3s ease-in-out infinite}
 @keyframes oplg{to{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(0) drop-shadow(0 0 22px rgba(217,200,245,.9))}}
 @keyframes oplf{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-53%)}}
 @keyframes oppop{to{opacity:1;transform:none}}
@@ -431,9 +429,7 @@ footer img{width:120px;margin:0 auto 8px}
 .op .vg{inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(40,24,90,0) 50%,rgba(40,24,90,.6) 100%);opacity:0;animation:opvg 2s 4.4s ease-out forwards;pointer-events:none}
 @keyframes opvg{to{opacity:1}}
 @keyframes opfl{from{transform:translateY(0) rotate(0) scale(1.01)}to{transform:translateY(-7px) rotate(.5deg) scale(1.035)}}
-.op .co{left:50%;top:70%;pointer-events:none}
-.op .co i{position:absolute;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(217,200,245,.95);opacity:0;animation:opco .95s cubic-bezier(.5,0,.8,.6) forwards}
-@keyframes opco{0%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(1.4)}25%{opacity:1}100%{opacity:0;transform:translate(0,0) scale(.3)}}
+.op .bgw{animation:opfl 9s ease-in-out 6.5s infinite alternate}
 .op.out .lg{transition:transform 1.3s ease-in,opacity 1.3s;transform:translate(-50%,-50%) scale(2.2);opacity:0;animation:none}
 @media(prefers-reduced-motion:reduce){.op *{animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
@@ -441,14 +437,13 @@ footer img{width:120px;margin:0 auto 8px}
 <filter id="rip" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="2" seed="4" result="n"><animate attributeName="baseFrequency" dur="6s" begin="0s" values="0.006 0.011;0.009 0.014;0.006 0.011" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="90" xChannelSelector="R" yChannelSelector="G"><animate attributeName="scale" begin="3.6s" dur="3.6s" values="90;46;18;0" keyTimes="0;.35;.7;1" calcMode="spline" keySplines=".3 .6 .4 1;.3 .6 .4 1;.3 .6 .4 1" fill="freeze"/></feDisplacementMap></filter>
 <filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="2" seed="9" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="12" xChannelSelector="R" yChannelSelector="B"/></filter></defs></svg>
 <div class="op" id="op" role="button" aria-label="入る">
-<div class="bgw"><img class="bgart" src="img/wide.webp" alt=""><div class="veil"></div></div>
+<div class="bgw"><img class="bgart" src="img/wide.webp" alt=""></div><div class="veil"></div>
 <div class="st" id="opst" aria-hidden="true"></div><div class="fallbox" id="opfall" aria-hidden="true"></div><div class="optr" id="optr" aria-hidden="true"></div><div class="ms" id="opms" aria-hidden="true"></div><div class="dust" id="opdust" aria-hidden="true"></div>
 <div class="bk" id="opbk" aria-hidden="true"></div>
 <div class="mist" aria-hidden="true"><i style="left:15%;top:30%;--mx:-70%;--my:-25%;animation-delay:3.6s"></i><i style="left:88%;top:55%;--mx:70%;--my:20%;animation-delay:3.8s"></i><i style="left:50%;top:92%;--mx:0%;--my:55%;animation-delay:4.0s"></i></div>
 <div class="aur" aria-hidden="true"><i></i><i></i></div><div class="bloom" aria-hidden="true"></div><div class="vg" aria-hidden="true"></div>
 <div class="bb" id="opbb" aria-hidden="true"></div>
 <div class="halo"></div>
-<div class="co" id="opco" aria-hidden="true"></div>
 <div class="sp" id="opsp" aria-hidden="true"></div>
 <img class="lg" src="img/logo.webp" alt="おすみん">
 <div class="tp">TAP TO ENTER</div>
@@ -508,7 +503,6 @@ function splitTxt(el){var t=el.textContent;el.textContent='';[].forEach.call(t,f
     mk('opsp',16,function(i){var a=i/16*Math.PI*2,d=110+r()*110;return '--x:'+(Math.cos(a)*d).toFixed(0)+'px;--y:'+(Math.sin(a)*d*.7).toFixed(0)+'px;animation-delay:'+(5.1+r()*.3).toFixed(2)+'s'});
     var O=[[50,46,.8,150,4],[27,72,1.9,80,3]];O.forEach(function(o){var bk=document.getElementById('opbk');for(var k=0;k<o[4];k++){var z=o[3]*(1-k*.12)*(.94+r()*.12),e=document.createElement('i');e.style.opacity='';e.style.cssText='left:'+o[0]+'%;top:'+o[1]+'%;width:'+z+'vmax;height:'+z+'vmax;margin:'+(-z/2)+'vmax 0 0 '+(-z/2)+'vmax;animation-delay:'+(o[2]+k*.75).toFixed(2)+'s';bk.appendChild(e)}});
     mk('opbb',22,function(){var z=18+r()*52;return 'left:'+(r()*100).toFixed(1)+'%;width:'+z.toFixed(0)+'px;height:'+z.toFixed(0)+'px;--dx:'+((r()-.5)*120).toFixed(0)+'px;animation-delay:'+(4.0+r()*5).toFixed(2)+'s;animation-duration:'+(8+r()*6).toFixed(1)+'s'});
-    mk('opco',34,function(){var a=r()*Math.PI*2,d=90+r()*150;return '--sx:'+(Math.cos(a)*d).toFixed(0)+'px;--sy:'+(Math.sin(a)*d*.8).toFixed(0)+'px;animation-delay:'+(4.0+r()*.85).toFixed(2)+'s'});
     document.documentElement.style.overflow='hidden';
     var done=false;function go(){if(done)return;done=true;op.classList.add('out');document.documentElement.style.overflow='';try{sessionStorage.setItem('opSeen','1')}catch(e){}setTimeout(function(){window.__play&&window.__play()},450);setTimeout(function(){op.style.display='none'},1400)}
     op.addEventListener('click',go)}
