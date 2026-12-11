@@ -101,8 +101,9 @@ main{position:relative;z-index:1;padding-top:calc(88px + env(safe-area-inset-top
 .sub::before,.sub::after{content:"✦";margin:0 .7em;color:#b79cf2}
 .about{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center;max-width:760px;margin:0 auto}
 .about img{width:140px;height:auto}
-.prf{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:18px}.prf img{width:min(30vw,130px);flex:none;filter:drop-shadow(0 6px 10px rgba(70,40,140,.3));animation:fl 4.5s ease-in-out infinite}.prf dl{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;font-size:16px;align-items:baseline;min-width:0}.prf dt{color:var(--pur);font-size:13px;letter-spacing:.14em}.prf dd{min-width:0;overflow-wrap:anywhere}.prf a{color:var(--pur)}
+.prf{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:18px}.prf img{width:min(30vw,130px);flex:none;filter:drop-shadow(0 6px 10px rgba(70,40,140,.3));animation:fl 4.5s ease-in-out infinite}.prf dl{display:grid;grid-template-columns:1fr;gap:0;font-size:16px;min-width:0;flex:1}.prf dd{margin:0 0 10px}.prf dt{color:var(--pur);font-size:13px;letter-spacing:.14em}.prf dd{min-width:0;overflow-wrap:anywhere}.prf a{color:var(--pur)}
 .about p{font-size:16px;white-space:pre-wrap}
+.pwd{max-width:640px;margin:16px auto 0;text-align:center;color:#fff;font-size:16px;letter-spacing:.1em;text-shadow:0 0 14px rgba(183,156,242,.9)}.pwd::before,.pwd::after{content:"✦";margin:0 .6em;color:#d9c8f5}
 .news{max-width:760px;margin:0 auto}
 .nt{font-size:16px;white-space:pre-wrap}.nt:empty{display:none}
 .sc{list-style:none;margin-top:10px}.sc li{display:flex;gap:12px;padding:8px 0;border-top:1px dashed var(--pur2);font-size:15px}.sc b{color:var(--pur);min-width:84px;font-weight:500}
@@ -115,6 +116,7 @@ main{position:relative;z-index:1;padding-top:calc(88px + env(safe-area-inset-top
     <dt>LIVE</dt><dd>Mirrativ</dd>
     <dt>X</dt><dd><a href="https://x.com/osumin0405" target="_blank" rel="noopener">@osumin0405</a></dd>
   </dl></div>
+  <p id="pwd" class="pwd" hidden></p>
 </section>
 <section id="about" class="sec" hidden>
   <h2 class="ttl h">ABOUT</h2><p class="sub">はじめまして</p>
@@ -442,6 +444,8 @@ function splitTxt(el){var t=el.textContent;el.textContent='';[].forEach.call(t,f
   function rpc(n,b){return fetch(SB+n,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(function(r){if(!r.ok)throw 0;return r.json()})}
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   rpc('osu_texts_get').then(function(d){
+    if(d.pf){var dl=document.querySelector('.prf dl');var at=4;[['b','BIRTHDAY'],['t','LIVE TIME'],['l','LIKE']].forEach(function(k){var v=d.pf[k[0]];if(v){var dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k[1];dd.textContent=v;dl.insertBefore(dt,dl.children[at]);dl.insertBefore(dd,dl.children[at+1]);at+=2}});
+      if(d.pf.w){var q=document.getElementById('pwd');q.textContent=d.pf.w;q.hidden=false}}
     if(d.about){document.getElementById('ab').textContent=d.about;document.getElementById('about').hidden=false}
     var sc=(d.schedule||[]).filter(function(x){return x&&x.t});
     if(d.notice||sc.length){document.getElementById('news').hidden=false;
