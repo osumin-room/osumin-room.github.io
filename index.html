@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<meta name="robots" content="noindex,nofollow">
+<script>try{if(localStorage.getItem("osu_gate")!=="74d53c0da05d31911474aead15c9bd58837c6d84327ce93f002f5776ac3dc1f1")document.documentElement.className+=" lk"}catch(e){document.documentElement.className+=" lk"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -29,6 +31,36 @@ a{color:inherit}
 </style>
 </head>
 <body>
+<style>
+.gt{display:none}
+html.lk .gt{display:flex}
+html.lk #op{display:none}
+html.lk{overflow:hidden}
+.gt{position:fixed;inset:0;z-index:1000;background:radial-gradient(ellipse at 50% 30%,#4a3a9a,#241a4d 70%);align-items:center;justify-content:center;padding:24px;color:#fff;text-align:center;font-family:inherit}
+.gt .bx{width:min(100%,340px);display:flex;flex-direction:column;align-items:center;gap:14px}
+.gt .t1{font-size:13px;letter-spacing:.4em;padding-left:.4em;color:#d9c8f5}
+.gt .t2{font-size:30px;letter-spacing:.1em;text-shadow:0 0 18px rgba(183,156,242,.9)}
+.gt .t3{font-size:14px;color:#e2d4fb;letter-spacing:.08em}
+.gt input{width:100%;box-sizing:border-box;text-align:center;font:inherit;font-size:28px;letter-spacing:.5em;padding:12px 12px 12px calc(12px + .5em);border-radius:18px;border:2px solid #d9c8f5;background:rgba(255,255,255,.95);color:#3a2c78}
+.gt button{width:100%;font:inherit;font-size:17px;letter-spacing:.3em;padding:14px 14px 14px calc(14px + .3em);border-radius:99px;border:2px solid #fff;color:#fff;background:linear-gradient(90deg,#8a56e0,#b79cf2);cursor:pointer}
+.gt .er{min-height:1.4em;font-size:13px;color:#ffd6ea}
+.gt.sk .bx{animation:gsk .4s}
+@keyframes gsk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+</style>
+<div class="gt" id="gt"><form class="bx" id="gf" autocomplete="off">
+<div class="t1">OSUMIN OFFICIAL</div><div class="t2">ひみつの部屋</div>
+<div class="t3">教えてもらった4けたの番号を入れてね</div>
+<input id="gi" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" aria-label="番号" autocomplete="off">
+<button type="submit">ひらく</button><div class="er" id="ge"></div></form></div>
+<script>
+(function(){var H="74d53c0da05d31911474aead15c9bd58837c6d84327ce93f002f5776ac3dc1f1",g=document.getElementById('gt'),f=document.getElementById('gf'),i=document.getElementById('gi'),e=document.getElementById('ge');
+if(!document.documentElement.classList.contains('lk'))return;
+function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){return [].map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')})}
+f.addEventListener('submit',function(ev){ev.preventDefault();var v=i.value.trim();
+ sha('osumin-'+v).then(function(h){if(h===H){try{localStorage.setItem('osu_gate',H)}catch(x){}document.documentElement.classList.remove('lk');window.__slowOp&&window.__slowOp()}else{e.textContent='番号がちがうみたい';i.value='';g.classList.remove('sk');void g.offsetWidth;g.classList.add('sk')}}).catch(function(){e.textContent='うまく開けませんでした'})});
+setTimeout(function(){try{i.focus()}catch(x){}},300)})();
+</script>
+
 <style>
 .sky{position:fixed;inset:0;z-index:0;pointer-events:none}
 .sky i{position:absolute;display:block;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px rgba(233,222,255,.9);animation:tw 3.6s ease-in-out infinite alternate}
@@ -524,7 +556,7 @@ function mkFeathers(box,n,seed){
   if(tr){var pts=[[88,6,25],[75,12,-20],[84,21,25],[69,27,-20],[77,35,25],[62,41,-20],[66,49,25]];
     pts.forEach(function(q,i){var e=document.createElement('i');e.className='pw';e.style.cssText='left:'+q[0]+'%;top:'+q[1]+'%;--a:'+q[2]+'deg;animation-delay:'+(.5+i*.2).toFixed(2)+'s,3.6s';tr.appendChild(e)})}
 })();
-(function(){var op=document.getElementById('op');if(!op||op.style.display==='none'||!op.getAnimations)return;op.getAnimations({subtree:true}).forEach(function(a){a.playbackRate=.6})})();
+(function(){var op=document.getElementById('op');window.__slowOp=function(){if(!op||op.style.display==='none'||!op.getAnimations)return;op.getAnimations({subtree:true}).forEach(function(a){a.playbackRate=.6})};window.__slowOp()})();
 (function(){
   var g=document.querySelector('.mv');if(!g)return;
   g.addEventListener('click',function(e){var b=e.target.closest('.mvc');if(!b)return;
