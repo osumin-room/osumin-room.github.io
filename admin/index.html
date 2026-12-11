@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>おすみん HP更新</title>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Kiwi+Maru:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Kiwi Maru',sans-serif;color:#4a3a72;background:linear-gradient(180deg,#efe6ff,#e3d6fb);min-height:100svh;padding:16px;padding-top:calc(16px + env(safe-area-inset-top));line-height:1.7}
+.w{max-width:560px;margin:0 auto}
+h1{font-family:'Mochiy Pop One',sans-serif;font-weight:400;color:#8f6fe0;font-size:24px;text-align:center;margin:8px 0 18px}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 8px 22px rgba(143,111,224,.18);margin-bottom:14px}
+input,textarea{width:100%;border:2px solid #b79cf2;border-radius:12px;padding:12px;font:inherit;font-size:16px;color:#4a3a72;background:#fff}
+textarea{resize:vertical}
+label{display:block;font-size:14px;margin:12px 0 4px;font-weight:500}
+.btn{display:block;width:100%;border:0;border-radius:99px;padding:15px;font:inherit;font-size:17px;color:#fff;background:linear-gradient(90deg,#8f6fe0,#b79cf2);margin-top:14px;cursor:pointer}
+.btn.o{background:#fff;color:#8f6fe0;border:2px solid #b79cf2}
+.btn.s{display:inline-block;width:auto;padding:6px 14px;font-size:13px;margin:0 6px 0 0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:#fff;border:0;border-radius:20px;padding:22px 8px;font:inherit;font-size:17px;color:#6a4fc0;box-shadow:0 8px 22px rgba(143,111,224,.18);cursor:pointer}
+.tile i{display:block;font-style:normal;font-size:30px;margin-bottom:4px}
+.tile em{display:inline-block;background:#ff7eb6;color:#fff;font-style:normal;font-size:12px;border-radius:99px;padding:0 8px;margin-left:4px}
+.msg{border-top:1px dashed #b79cf2;padding:12px 0}
+.msg:first-child{border-top:0}
+.msg p{white-space:pre-wrap;word-break:break-all;font-size:15px}
+.msg small{color:#8a7ab0;font-size:12px}
+.msg.un p{font-weight:500}
+.row{display:grid;grid-template-columns:96px 1fr;gap:8px;margin-bottom:8px}
+.st{text-align:center;font-size:14px;margin-top:10px;min-height:22px;color:#8f6fe0}
+.back{background:none;border:0;font:inherit;color:#8f6fe0;font-size:15px;margin-bottom:8px;cursor:pointer}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>おすみん HP更新</h1>
+
+<div id="login" class="card">
+  <label for="pw">合言葉</label>
+  <input id="pw" type="password" autocomplete="current-password">
+  <button class="btn" id="go" type="button">入る</button>
+  <p class="st" id="ls"></p>
+</div>
+
+<div id="home" hidden>
+  <div class="tiles">
+    <button class="tile" data-v="v-msg"><i>💌</i>メッセージ<em id="unr" hidden></em></button>
+    <button class="tile" data-v="v-news"><i>📣</i>お知らせ</button>
+    <button class="tile" data-v="v-sch"><i>🗓</i>配信予定</button>
+    <button class="tile" data-v="v-ab"><i>📝</i>自己紹介</button>
+    <button class="tile" data-v="v-ln"><i>🔗</i>リンク</button>
+  </div>
+</div>
+
+<div id="v-msg" class="view" hidden>
+  <button class="back">← もどる</button>
+  <div class="card">
+    <button class="btn o" id="open" type="button" style="margin-top:0">受付：ON</button>
+    <div id="ml" style="margin-top:8px"></div>
+  </div>
+</div>
+
+<div id="v-news" class="view" hidden>
+  <button class="back">← もどる</button>
+  <div class="card">
+    <label for="nt">お知らせ（トップの NEWS に出ます）</label>
+    <textarea id="nt" rows="5" maxlength="500"></textarea>
+    <button class="btn save" type="button">保存する</button><p class="st"></p>
+  </div>
+</div>
+
+<div id="v-sch" class="view" hidden>
+  <button class="back">← もどる</button>
+  <div class="card">
+    <label>配信予定（日付・内容）</label>
+    <div id="sl"></div>
+    <button class="btn o" id="addrow" type="button" style="margin-top:6px">＋ 1行ふやす</button>
+    <button class="btn save" type="button">保存する</button><p class="st"></p>
+  </div>
+</div>
+
+<div id="v-ab" class="view" hidden>
+  <button class="back">← もどる</button>
+  <div class="card">
+    <label for="ab">自己紹介文</label>
+    <textarea id="ab" rows="7" maxlength="600"></textarea>
+    <button class="btn save" type="button">保存する</button><p class="st"></p>
+  </div>
+</div>
+
+<div id="v-ln" class="view" hidden>
+  <button class="back">← もどる</button>
+  <div class="card">
+    <label for="lm">Mirrativ のURL</label><input id="lm" type="url" placeholder="https://">
+    <label for="lx">X のURL</label><input id="lx" type="url" placeholder="https://">
+    <label for="lsh">ショップ・販売ページのURL</label><input id="lsh" type="url" placeholder="https://">
+    <label for="ltt">TikTok のURL</label><input id="ltt" type="url" placeholder="https://">
+    <button class="btn save" type="button">保存する</button><p class="st"></p>
+  </div>
+</div>
+</div>
+
+<script>
+(function(){
+var SB='https://uglxilcwbgqoofnzngux.supabase.co/rest/v1/rpc/',KEY='sb_publishable_R83zSq90hslRd5jl04sIPg_hZlLxfRC',PW='',T={};
+function $(i){return document.getElementById(i)}
+function rpc(n,b){return fetch(SB+n,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function show(id){['login','home'].concat([].map.call(document.querySelectorAll('.view'),function(v){return v.id})).forEach(function(x){$(x).hidden=(x!==id)})}
+function enter(pw){
+  return rpc('osu_texts_admin',{p_pass:pw,p_action:'get'}).then(function(d){
+    PW=pw;T=d||{};try{localStorage.setItem('osu_pw',pw)}catch(e){}
+    $('nt').value=T.notice||'';$('ab').value=T.about||'';$('lm').value=T.mirrativ||'';$('lx').value=T.x||'';$('lsh').value=T.shop||'';$('ltt').value=T.tiktok||'';
+    sched(T.schedule&&T.schedule.length?T.schedule:[{d:'',t:''}]);show('home');unread();
+  });
+}
+function sched(a){$('sl').innerHTML=a.map(function(x){return '<div class="row"><input placeholder="12/15 21:00" value="'+esc(x.d||'')+'"><input placeholder="雑談配信" value="'+esc(x.t||'')+'"></div>'}).join('')}
+$('addrow').onclick=function(){var a=readS();a.push({d:'',t:''});sched(a)};
+function readS(){return [].map.call($('sl').children,function(r){var i=r.querySelectorAll('input');return{d:i[0].value.trim(),t:i[1].value.trim()}})}
+$('go').onclick=function(){$('ls').textContent='確認中…';enter($('pw').value).catch(function(){$('ls').textContent='合言葉がちがうか、つながりませんでした'})};
+[].forEach.call(document.querySelectorAll('.tile'),function(b){b.onclick=function(){show(b.dataset.v);if(b.dataset.v==='v-msg')loadMsg()}});
+[].forEach.call(document.querySelectorAll('.back'),function(b){b.onclick=function(){show('home');unread()}});
+[].forEach.call(document.querySelectorAll('.save'),function(b){b.onclick=function(){
+  var st=b.parentNode.querySelector('.st'),n=JSON.parse(JSON.stringify(T));
+  n.notice=$('nt').value.trim();n.about=$('ab').value.trim();n.mirrativ=$('lm').value.trim();n.x=$('lx').value.trim();n.shop=$('lsh').value.trim();n.tiktok=$('ltt').value.trim();
+  n.schedule=readS().filter(function(x){return x.t||x.d});
+  st.textContent='保存中…';
+  rpc('osu_texts_admin',{p_pass:PW,p_action:'save',p_data:n}).then(function(d){T=d;st.textContent='保存しました ✨'}).catch(function(){st.textContent='保存できませんでした'});
+}});
+function loadMsg(){rpc('osu_msg_admin',{p_pass:PW,p_action:'list'}).then(function(d){
+  $('open').textContent=d.open?'受付：ON（タップで止める）':'受付：OFF（タップで再開）';$('open').dataset.o=d.open?1:0;
+  $('ml').innerHTML=d.items.length?d.items.map(function(m){return '<div class="msg'+(m.read?'':' un')+'"><small>'+new Date(m.at).toLocaleString('ja-JP')+'</small><p>'+esc(m.body)+'</p><button class="btn o s" data-a="read" data-i="'+m.id+'" data-r="'+(m.read?0:1)+'">'+(m.read?'未読にもどす':'既読')+'</button><button class="btn o s" data-a="delete" data-i="'+m.id+'">削除</button></div>'}).join(''):'<p style="text-align:center">まだメッセージはありません</p>';
+}).catch(function(){$('ml').textContent='読みこめませんでした'})}
+$('ml').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.a==='delete'&&!confirm('このメッセージを削除しますか？'))return;
+  rpc('osu_msg_admin',{p_pass:PW,p_action:b.dataset.a,p_id:+b.dataset.i,p_value:b.dataset.r==='1'}).then(loadMsg)};
+$('open').onclick=function(){rpc('osu_msg_admin',{p_pass:PW,p_action:'open',p_value:$('open').dataset.o!=='1'}).then(loadMsg)};
+function unread(){rpc('osu_msg_admin',{p_pass:PW,p_action:'list'}).then(function(d){var n=d.items.filter(function(m){return !m.read}).length;$('unr').hidden=!n;$('unr').textContent=n}).catch(function(){})}
+try{var s=localStorage.getItem('osu_pw');if(s)enter(s).catch(function(){})}catch(e){}
+})();
+</script>
+</body>
+</html>

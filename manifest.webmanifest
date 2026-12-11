@@ -1,0 +1,17 @@
+{
+  "name": "おすみん OFFICIAL",
+  "short_name": "おすみん",
+  "description": "おすみん（Mirrativ配信者）の公式サイト",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#241a4d",
+  "theme_color": "#3a2c78",
+  "lang": "ja",
+  "icons": [
+    {"src": "img/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "img/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
