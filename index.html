@@ -503,6 +503,7 @@ function mkFeathers(box,n,seed){
   if(tr){var pts=[[88,6,25],[75,12,-20],[84,21,25],[69,27,-20],[77,35,25],[62,41,-20],[66,49,25]];
     pts.forEach(function(q,i){var e=document.createElement('i');e.className='pw';e.style.cssText='left:'+q[0]+'%;top:'+q[1]+'%;--a:'+q[2]+'deg;animation-delay:'+(.5+i*.2).toFixed(2)+'s,3.6s';tr.appendChild(e)})}
 })();
+(function(){var op=document.getElementById('op');if(!op||op.style.display==='none'||!op.getAnimations)return;op.getAnimations({subtree:true}).forEach(function(a){a.playbackRate=.6})})();
 (function(){
   var hero=document.getElementById('hero'),tag=document.getElementById('htag');splitTxt(tag);
   window.__play=function(){hero.classList.add('play')};setTimeout(window.__play,11000);
