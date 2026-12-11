@@ -30,6 +30,8 @@ label{display:block;font-size:14px;margin:12px 0 4px;font-weight:500}
 .row{display:grid;grid-template-columns:96px 1fr;gap:8px;margin-bottom:8px}
 .st{text-align:center;font-size:14px;margin-top:10px;min-height:22px;color:#8f6fe0}
 .back{background:none;border:0;font:inherit;color:#8f6fe0;font-size:15px;margin-bottom:8px;cursor:pointer}
+.gr{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:center;margin-bottom:10px}
+.gr img{width:84px;height:84px;object-fit:cover;border-radius:12px;border:2px solid #d9c8f5}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -50,6 +52,7 @@ label{display:block;font-size:14px;margin:12px 0 4px;font-weight:500}
     <button class="tile" data-v="v-news"><i>📣</i>お知らせ</button>
     <button class="tile" data-v="v-sch"><i>🗓</i>配信予定</button>
     <button class="tile" data-v="v-ab"><i>📝</i>自己紹介</button>
+    <button class="tile" data-v="v-gl"><i>🖼</i>ギャラリー</button>
     <button class="tile" data-v="v-ln"><i>🔗</i>リンク</button>
   </div>
 </div>
@@ -94,6 +97,26 @@ label{display:block;font-size:14px;margin:12px 0 4px;font-weight:500}
   </div>
 </div>
 
+<div id="v-gl" class="view" hidden>
+  <button class="back">← もどる</button>
+  <div class="card">
+    <label>おすみんのイラスト（いつのイラストか）</label>
+    <div class="gr"><img src="../img/wide.webp" alt=""><input data-k="o1" maxlength="80" placeholder="コメント"></div>
+    <div class="gr"><img src="../img/dress.webp" alt=""><input data-k="o2" maxlength="80" placeholder="コメント"></div>
+    <div class="gr"><img src="../img/g/o3.webp" alt=""><input data-k="o3" maxlength="80" placeholder="コメント"></div>
+    <div class="gr"><img src="../img/g/o4.webp" alt=""><input data-k="o4" maxlength="80" placeholder="コメント"></div>
+    <div class="gr"><img src="../img/g/o5.webp" alt=""><input data-k="o5" maxlength="80" placeholder="コメント"></div>
+    <label>#みんりすといっしょ（いつのランキングの返礼か）</label>
+    <div class="gr"><img src="../img/m/m1.webp" alt=""><input data-k="m1" maxlength="80" placeholder="コメント"></div>
+    <div class="gr"><img src="../img/m/m2.webp" alt=""><input data-k="m2" maxlength="80" placeholder="コメント"></div>
+    <div class="gr"><img src="../img/m/m3.webp" alt=""><input data-k="m3" maxlength="80" placeholder="コメント"></div>
+    <div class="gr"><img src="../img/m/m4.webp" alt=""><input data-k="m4" maxlength="80" placeholder="コメント"></div>
+    <div class="gr"><img src="../img/m/m5.webp" alt=""><input data-k="m5" maxlength="80" placeholder="コメント"></div>
+    <div class="gr"><img src="../img/m/m6.webp" alt=""><input data-k="m6" maxlength="80" placeholder="コメント"></div>
+    <button class="btn save" type="button">保存する</button><p class="st"></p>
+  </div>
+</div>
+
 <div id="v-ln" class="view" hidden>
   <button class="back">← もどる</button>
   <div class="card">
@@ -116,7 +139,7 @@ function show(id){['login','home'].concat([].map.call(document.querySelectorAll(
 function enter(pw){
   return rpc('osu_texts_admin',{p_pass:pw,p_action:'get'}).then(function(d){
     PW=pw;T=d||{};try{localStorage.setItem('osu_pw',pw)}catch(e){}
-    $('nt').value=T.notice||'';$('ab').value=T.about||'';var F=T.pf||{};$('pb').value=F.b||'';$('pt').value=F.t||'';$('pl').value=F.l||'';$('pw2').value=F.w||'';$('lm').value=T.mirrativ||'';$('lx').value=T.x||'';$('lsh').value=T.shop||'';$('ltt').value=T.tiktok||'';
+    $('nt').value=T.notice||'';$('ab').value=T.about||'';var F=T.pf||{};$('pb').value=F.b||'';$('pt').value=F.t||'';$('pl').value=F.l||'';$('pw2').value=F.w||'';var G=T.gc||{};[].forEach.call(document.querySelectorAll('.gr input'),function(i){i.value=G[i.dataset.k]||''});$('lm').value=T.mirrativ||'';$('lx').value=T.x||'';$('lsh').value=T.shop||'';$('ltt').value=T.tiktok||'';
     sched(T.schedule&&T.schedule.length?T.schedule:[{d:'',t:''}]);show('home');unread();
   });
 }
@@ -129,6 +152,7 @@ $('go').onclick=function(){$('ls').textContent='確認中…';enter($('pw').valu
 [].forEach.call(document.querySelectorAll('.save'),function(b){b.onclick=function(){
   var st=b.parentNode.querySelector('.st'),n=JSON.parse(JSON.stringify(T));
   n.notice=$('nt').value.trim();n.about=$('ab').value.trim();n.pf={b:$('pb').value.trim(),t:$('pt').value.trim(),l:$('pl').value.trim(),w:$('pw2').value.trim()};n.mirrativ=$('lm').value.trim();n.x=$('lx').value.trim();n.shop=$('lsh').value.trim();n.tiktok=$('ltt').value.trim();
+  n.gc={};[].forEach.call(document.querySelectorAll('.gr input'),function(i){var v=i.value.trim();if(v)n.gc[i.dataset.k]=v});
   n.schedule=readS().filter(function(x){return x.t||x.d});
   st.textContent='保存中…';
   rpc('osu_texts_admin',{p_pass:PW,p_action:'save',p_data:n}).then(function(d){T=d;st.textContent='保存しました ✨'}).catch(function(){st.textContent='保存できませんでした'});
