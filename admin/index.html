@@ -91,6 +91,7 @@ label{display:block;font-size:14px;margin:12px 0 4px;font-weight:500}
     <label for="pt">配信している時間</label><input id="pt" maxlength="30" placeholder="例：深夜ごろ">
     <label for="pl">好きなもの</label><input id="pl" maxlength="60" placeholder="例：ゲーム、フェレット">
     <label for="pw2">ひとこと</label><input id="pw2" maxlength="60" placeholder="例：ゆっくりしていってね">
+    <label for="ot">オトモ（フェレット）のひとこと</label><input id="ot" maxlength="60" placeholder="例：いつも一緒にいるよ">
     <label for="ab">自己紹介文</label>
     <textarea id="ab" rows="7" maxlength="600"></textarea>
     <button class="btn save" type="button">保存する</button><p class="st"></p>
@@ -139,7 +140,7 @@ function show(id){['login','home'].concat([].map.call(document.querySelectorAll(
 function enter(pw){
   return rpc('osu_texts_admin',{p_pass:pw,p_action:'get'}).then(function(d){
     PW=pw;T=d||{};try{localStorage.setItem('osu_pw',pw)}catch(e){}
-    $('nt').value=T.notice||'';$('ab').value=T.about||'';var F=T.pf||{};$('pb').value=F.b||'';$('pt').value=F.t||'';$('pl').value=F.l||'';$('pw2').value=F.w||'';var G=T.gc||{};[].forEach.call(document.querySelectorAll('.gr input'),function(i){i.value=G[i.dataset.k]||''});$('lm').value=T.mirrativ||'';$('lx').value=T.x||'';$('lsh').value=T.shop||'';$('ltt').value=T.tiktok||'';
+    $('nt').value=T.notice||'';$('ab').value=T.about||'';var F=T.pf||{};$('pb').value=F.b||'';$('pt').value=F.t||'';$('pl').value=F.l||'';$('pw2').value=F.w||'';$('ot').value=T.ot||'';var G=T.gc||{};[].forEach.call(document.querySelectorAll('.gr input'),function(i){i.value=G[i.dataset.k]||''});$('lm').value=T.mirrativ||'';$('lx').value=T.x||'';$('lsh').value=T.shop||'';$('ltt').value=T.tiktok||'';
     sched(T.schedule&&T.schedule.length?T.schedule:[{d:'',t:''}]);show('home');unread();
   });
 }
@@ -151,7 +152,7 @@ $('go').onclick=function(){$('ls').textContent='確認中…';enter($('pw').valu
 [].forEach.call(document.querySelectorAll('.back'),function(b){b.onclick=function(){show('home');unread()}});
 [].forEach.call(document.querySelectorAll('.save'),function(b){b.onclick=function(){
   var st=b.parentNode.querySelector('.st'),n=JSON.parse(JSON.stringify(T));
-  n.notice=$('nt').value.trim();n.about=$('ab').value.trim();n.pf={b:$('pb').value.trim(),t:$('pt').value.trim(),l:$('pl').value.trim(),w:$('pw2').value.trim()};n.mirrativ=$('lm').value.trim();n.x=$('lx').value.trim();n.shop=$('lsh').value.trim();n.tiktok=$('ltt').value.trim();
+  n.notice=$('nt').value.trim();n.about=$('ab').value.trim();n.pf={b:$('pb').value.trim(),t:$('pt').value.trim(),l:$('pl').value.trim(),w:$('pw2').value.trim()};n.ot=$('ot').value.trim();n.mirrativ=$('lm').value.trim();n.x=$('lx').value.trim();n.shop=$('lsh').value.trim();n.tiktok=$('ltt').value.trim();
   n.gc={};[].forEach.call(document.querySelectorAll('.gr input'),function(i){var v=i.value.trim();if(v)n.gc[i.dataset.k]=v});
   n.schedule=readS().filter(function(x){return x.t||x.d});
   st.textContent='保存中…';
