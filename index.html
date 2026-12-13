@@ -356,7 +356,7 @@ textarea{width:100%;border:2px solid var(--pur2);border-radius:16px;padding:14px
 <div class="pdiv" aria-hidden="true"><i class="pw"></i><i class="pw"></i><i class="pw"></i><i class="pw"></i><i class="pw"></i></div>
 <footer>
 <style>
-.fnav{display:flex;justify-content:center;gap:6px;max-width:460px;margin:0 auto 18px;padding:0 8px}
+.fnav[hidden]{display:none}.fnav{display:flex;justify-content:center;gap:6px;max-width:460px;margin:0 auto 18px;padding:0 8px}
 .fnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:#e2d4fb;font-size:10px;letter-spacing:.06em}
 .fnav a span{width:100%;max-width:50px;aspect-ratio:1;border-radius:17px;display:flex;align-items:center;justify-content:center;background:rgba(183,156,242,.28);border:1.5px solid rgba(255,255,255,.55);color:#fff}
 .fnav a svg{width:46%;height:46%}
@@ -524,7 +524,7 @@ function splitTxt(el){var t=el.textContent;el.textContent='';[].forEach.call(t,f
     sky.appendChild(s)}
   var tabs=[].slice.call(document.querySelectorAll('.tab')),btns=[].slice.call(document.querySelectorAll('#bar button')),names=btns.map(function(b){return b.dataset.go});
   function show(n,keep){if(names.indexOf(n)<0)n='home';
-    tabs.forEach(function(t){t.hidden=t.dataset.tab!==n});
+    tabs.forEach(function(t){t.hidden=t.dataset.tab!==n});var fnv=document.querySelector('.fnav');if(fnv)fnv.hidden=(n==='home');
     btns.forEach(function(b){b.classList.toggle('on',b.dataset.go===n)});
     [].forEach.call(document.querySelectorAll('video'),function(v){v.pause()});
     if(!keep)window.scrollTo(0,0);
