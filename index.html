@@ -629,7 +629,9 @@ document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.targe
 })();
 function mkFeathers(box,n,seed,even){
   var sd=seed;function r(){sd=(sd*9301+49297)%233280;return sd/233280}
-  for(var i=0;i<n;i++){var e=document.createElement('i'),z=22+r()*30,du=even?8+r()*6:13+r()*14,lf=even?((i*5%n)+.15+r()*.7)/n*100:r()*100,dl=even?(i*7%n+r()*.6)/n*du:r()*20;e.className='fth f2';
+  function shuf(){var a=[],j,t;for(j=0;j<n;j++)a.push(j);for(j=n-1;j>0;j--){var k=Math.floor(r()*(j+1));t=a[j];a[j]=a[k];a[k]=t}return a}
+  var fr=[],px=[];for(var q=0;q<n;q++)fr.push([(q*.618034)%1,q]);fr.sort(function(a,b){return a[0]-b[0]});for(q=0;q<n;q++)px[fr[q][1]]=q;
+  for(var i=0;i<n;i++){var e=document.createElement('i'),z=22+r()*30,du=even?8+r()*6:13+r()*14,lf=even?(px[i]+.15+r()*.7)/n*100:r()*100,dl=even?(((i*.754878)%1)+r()*.03)*du:r()*20;e.className='fth f2';
     e.style.cssText='left:'+lf.toFixed(1)+'%;width:'+z.toFixed(0)+'px;height:'+z.toFixed(0)+'px;--o:'+(.35+r()*.4).toFixed(2)+';--r0:'+(r()*360).toFixed(0)+'deg;--r1:'+(r()*360+180).toFixed(0)+'deg;--dx:'+((r()-.5)*160).toFixed(0)+'px;animation-duration:'+du.toFixed(1)+'s;animation-delay:-'+dl.toFixed(1)+'s';
     box.appendChild(e)}
 }
