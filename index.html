@@ -478,6 +478,8 @@ footer img{width:120px;margin:0 auto 8px}
 .fth.w{-webkit-mask:none;mask:none;background:url(img/m-wing.svg) center/contain no-repeat;filter:brightness(1.4) saturate(.45) drop-shadow(0 0 5px rgba(217,200,245,.95))}
 html.opn main,html.opn .sky,html.opn .glow,html.opn header.top,html.opn nav.bar,html.opn #fall{visibility:hidden}
 .op .fth{filter:none}
+.op .fth.bu{top:0;opacity:0;animation:opbu var(--du) cubic-bezier(.3,.6,.4,1) var(--dl) forwards}
+@keyframes opbu{0%{opacity:0;transform:translate3d(0,0,0) rotate(var(--r0)) scale(.6)}18%{opacity:var(--o)}70%{opacity:var(--o)}100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) rotate(var(--r1)) scale(1.1)}}
 .op{--ww:min(46vw,330px)}
 .fallbox{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .op .fallbox{position:absolute;z-index:0}
@@ -704,6 +706,14 @@ function mkFeathers(box,n,seed,even){
     requestAnimationFrame(tick)}
   function start(){build();requestAnimationFrame(tick)}
   if(lg.complete&&lg.naturalWidth)start();else lg.addEventListener('load',start)
+})();
+
+(function(){
+  var ob=document.getElementById('opfall');if(!ob)return;var sd=31;function r(){sd=(sd*9301+49297)%233280;return sd/233280}
+  for(var i=0;i<18;i++){var e=document.createElement('i'),z=34+r()*36,a=(i/18)*6.283+r()*.3,rd=90+r()*190;
+    e.className='fth bu';
+    e.style.cssText='left:'+(38+r()*24).toFixed(1)+'%;top:'+(42+r()*18).toFixed(1)+'%;width:'+z.toFixed(0)+'px;height:'+z.toFixed(0)+'px;--o:'+(.65+r()*.3).toFixed(2)+';--r0:'+(r()*360).toFixed(0)+'deg;--r1:'+(r()*360+200).toFixed(0)+'deg;--dx:'+(Math.cos(a)*rd).toFixed(0)+'px;--dy:'+(Math.sin(a)*rd*.8-120-r()*90).toFixed(0)+'px;--du:'+(4+r()*2.4).toFixed(1)+'s;--dl:'+(3.9+r()*.9).toFixed(2)+'s';
+    ob.appendChild(e)}
 })();
 </script>
 </body>
