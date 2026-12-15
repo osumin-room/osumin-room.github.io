@@ -27,6 +27,7 @@ label{display:block;font-size:14px;margin:12px 0 4px;font-weight:500}
 .msg p{white-space:pre-wrap;word-break:break-all;font-size:15px}
 .msg small{color:#8a7ab0;font-size:12px}
 .msg.un p{font-weight:500}
+.crow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:2px}.crow input,.crow select{min-width:0;width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:10px;border:1px solid #cdbff3}.crow .tx{grid-column:1/3}.crow .rm{grid-column:1/3;margin-bottom:10px;background:none;border:0;color:#a0509a;font:inherit;font-size:12px;text-align:right;cursor:pointer}
 .row{display:grid;grid-template-columns:96px 1fr;gap:8px;margin-bottom:8px}
 .st{text-align:center;font-size:14px;margin-top:10px;min-height:22px;color:#8f6fe0}
 .back{background:none;border:0;font:inherit;color:#8f6fe0;font-size:15px;margin-bottom:8px;cursor:pointer}
@@ -51,6 +52,7 @@ label{display:block;font-size:14px;margin:12px 0 4px;font-weight:500}
     <button class="tile" data-v="v-msg"><i>💌</i>メッセージ<em id="unr" hidden></em></button>
     <button class="tile" data-v="v-news"><i>📣</i>お知らせ</button>
     <button class="tile" data-v="v-sch"><i>🗓</i>配信予定</button>
+    <button class="tile" data-v="v-cal"><i>📅</i>カレンダー</button>
     <button class="tile" data-v="v-ab"><i>📝</i>自己紹介</button>
     <button class="tile" data-v="v-gl"><i>🖼</i>ギャラリー</button>
     <button class="tile" data-v="v-ln"><i>🔗</i>リンク</button>
@@ -80,6 +82,18 @@ label{display:block;font-size:14px;margin:12px 0 4px;font-weight:500}
     <label>配信予定（日付・内容）</label>
     <div id="sl"></div>
     <button class="btn o" id="addrow" type="button" style="margin-top:6px">＋ 1行ふやす</button>
+    <button class="btn save" type="button">保存する</button><p class="st"></p>
+  </div>
+</div>
+
+<div id="v-cal" class="view" hidden>
+  <button class="back">← もどる</button>
+  <div class="card">
+    <label>カレンダーの予定（日付・種類・内容）</label>
+    <div id="cl"></div>
+    <button class="btn o" id="addcal" type="button" style="margin-top:6px">＋ 1行ふやす</button>
+    <label style="margin-top:14px">駅ポス掲載日程（カレンダーの下に出ます）</label>
+    <textarea id="eki" rows="5" placeholder="例：12/20〜 渋谷駅"></textarea>
     <button class="btn save" type="button">保存する</button><p class="st"></p>
   </div>
 </div>
@@ -141,10 +155,15 @@ function enter(pw){
   return rpc('osu_texts_admin',{p_pass:pw,p_action:'get'}).then(function(d){
     PW=pw;T=d||{};try{localStorage.setItem('osu_pw',pw)}catch(e){}
     $('nt').value=T.notice||'';$('ab').value=T.about||'';var F=T.pf||{};$('pb').value=F.b||'';$('pt').value=F.t||'';$('pl').value=F.l||'';$('pw2').value=F.w||'';$('ot').value=T.ot||'';var G=T.gc||{};[].forEach.call(document.querySelectorAll('.gr input'),function(i){i.value=G[i.dataset.k]||''});$('lm').value=T.mirrativ||'';$('lx').value=T.x||'';$('lsh').value=T.shop||'';$('ltt').value=T.tiktok||'';
-    sched(T.schedule&&T.schedule.length?T.schedule:[{d:'',t:''}]);show('home');unread();
+    sched(T.schedule&&T.schedule.length?T.schedule:[{d:'',t:''}]);calr(T.cal&&T.cal.length?T.cal:[{d:'',k:'live',t:''}]);$('eki').value=T.eki||'';show('home');unread();
   });
 }
 function sched(a){$('sl').innerHTML=a.map(function(x){return '<div class="row"><input placeholder="12/15 21:00" value="'+esc(x.d||'')+'"><input placeholder="雑談配信" value="'+esc(x.t||'')+'"></div>'}).join('')}
+var KS=[['live','配信'],['meter','メーター停止（スターズ）'],['meta','メタスト'],['rank','ランキング'],['eki','駅ポス']];
+function calr(a){$('cl').innerHTML=a.map(function(x){return '<div class="crow"><input type="date" value="'+esc(x.d||'')+'"><select>'+KS.map(function(k){return '<option value="'+k[0]+'"'+(k[0]===x.k?' selected':'')+'>'+k[1]+'</option>'}).join('')+'</select><input class="tx" placeholder="内容（例：配信 21:00）" value="'+esc(x.t||'')+'"><button type="button" class="rm">この行を消す</button></div>'}).join('')}
+function readC(){return [].map.call($('cl').children,function(r){var i=r.querySelectorAll('input');return{d:i[0].value,k:r.querySelector('select').value,t:i[1].value.trim()}}).filter(function(x){return x.d})}
+$('addcal').onclick=function(){var a=readC();a.push({d:'',k:'live',t:''});calr(a)};
+$('cl').onclick=function(e){if(e.target.className==='rm'){e.target.parentNode.remove()}};
 $('addrow').onclick=function(){var a=readS();a.push({d:'',t:''});sched(a)};
 function readS(){return [].map.call($('sl').children,function(r){var i=r.querySelectorAll('input');return{d:i[0].value.trim(),t:i[1].value.trim()}})}
 $('go').onclick=function(){$('ls').textContent='確認中…';enter($('pw').value).catch(function(){$('ls').textContent='合言葉がちがうか、つながりませんでした'})};
@@ -154,7 +173,7 @@ $('go').onclick=function(){$('ls').textContent='確認中…';enter($('pw').valu
   var st=b.parentNode.querySelector('.st'),n=JSON.parse(JSON.stringify(T));
   n.notice=$('nt').value.trim();n.about=$('ab').value.trim();n.pf={b:$('pb').value.trim(),t:$('pt').value.trim(),l:$('pl').value.trim(),w:$('pw2').value.trim()};n.ot=$('ot').value.trim();n.mirrativ=$('lm').value.trim();n.x=$('lx').value.trim();n.shop=$('lsh').value.trim();n.tiktok=$('ltt').value.trim();
   n.gc={};[].forEach.call(document.querySelectorAll('.gr input'),function(i){var v=i.value.trim();if(v)n.gc[i.dataset.k]=v});
-  n.schedule=readS().filter(function(x){return x.t||x.d});
+  n.cal=readC();n.eki=$('eki').value.trim();n.schedule=readS().filter(function(x){return x.t||x.d});
   st.textContent='保存中…';
   rpc('osu_texts_admin',{p_pass:PW,p_action:'save',p_data:n}).then(function(d){T=d;st.textContent='保存しました ✨'}).catch(function(){st.textContent='保存できませんでした'});
 }});

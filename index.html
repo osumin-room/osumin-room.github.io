@@ -143,6 +143,12 @@ main{position:relative;z-index:1;padding-top:calc(88px + env(safe-area-inset-top
 .about img{width:140px;height:auto}
 .prf{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:18px}.prf img{width:min(30vw,130px);flex:none;filter:drop-shadow(0 6px 10px rgba(70,40,140,.3));animation:fl 4.5s ease-in-out infinite}.prf dl{display:grid;grid-template-columns:1fr;gap:0;font-size:16px;min-width:0;flex:1}.prf dd{margin:0 0 10px}.prf dt{color:var(--pur);font-size:13px;letter-spacing:.14em}.prf dd{min-width:0;overflow-wrap:anywhere}.prf a{color:var(--pur)}
 .prf.otm{margin-top:20px}
+.hsh{max-width:640px;margin:20px auto 0;padding:22px 24px}
+.hsh .hh{font-size:15px;letter-spacing:.2em;color:#9a7be0;margin-bottom:10px}
+.hsh a{display:flex;flex-direction:column;gap:2px;padding:12px 0;border-top:1px solid rgba(154,123,224,.25);text-decoration:none;color:#3a2c70}
+.hsh a:first-of-type{border-top:0}
+.hsh b{font-size:17px;color:#6f4fd0;overflow-wrap:anywhere}
+.hsh span{font-size:13px;color:#6b5f93}
 .about p{font-size:16px;white-space:pre-wrap}
 .pwd{max-width:640px;margin:16px auto 0;text-align:center;color:#fff;font-size:16px;letter-spacing:.1em;text-shadow:0 0 14px rgba(183,156,242,.9)}.pwd::before,.pwd::after{content:"✦";margin:0 .6em;color:#d9c8f5}
 .news{max-width:760px;margin:0 auto}
@@ -162,23 +168,30 @@ main{position:relative;z-index:1;padding-top:calc(88px + env(safe-area-inset-top
     <dt>KIND</dt><dd>フェレット</dd>
     <dt id="otT" hidden>ひとこと</dt><dd id="otD" hidden></dd>
   </dl></div>
+  <div class="card hsh"><h3 class="hh">HASHTAG</h3>
+    <a href="https://x.com/search?q=%23%E3%81%8A%E3%81%99%E3%81%BF%E3%82%93%E3%81%A8%E3%81%84%E3%81%A3%E3%81%97%E3%82%87&f=live" target="_blank" rel="noopener"><b>#おすみんといっしょ</b><span>Xエゴサ用</span></a>
+    <a href="https://x.com/search?q=%23%E3%81%8A%E3%81%99%E3%81%BF%E3%82%93%E3%81%BF%E3%83%BC%E3%81%A4%E3%81%91%E3%81%9F&f=live" target="_blank" rel="noopener"><b>#おすみんみーつけた</b><span>駅ポス関連の投稿</span></a>
+    <a href="https://x.com/search?q=%23%E3%81%8A%E3%81%99%E3%81%BF%E3%82%93%E3%81%82%E3%83%BC%E3%81%A8&f=live" target="_blank" rel="noopener"><b>#おすみんあーと</b><span>ファンアート投稿</span></a>
+  </div>
   <p id="pwd" class="pwd" hidden></p>
 </section>
 <section id="menu" class="sec">
   <h2 class="ttl h">MENU</h2><p class="sub">ここからどうぞ</p>
   <div class="apps">
 <button class="ap" type="button" onclick="document.getElementById('profile').scrollIntoView({behavior:'smooth'})"><span class="ai"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M172,120a44,44,0,1,1-44-44A44.05,44.05,0,0,1,172,120Zm60,8A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88.09,88.09,0,0,0-91.47-87.93C77.43,41.89,39.87,81.12,40,128.25a87.65,87.65,0,0,0,22.24,58.16A79.71,79.71,0,0,1,84,165.1a4,4,0,0,1,4.83.32,59.83,59.83,0,0,0,78.28,0,4,4,0,0,1,4.83-.32,79.71,79.71,0,0,1,21.79,21.31A87.62,87.62,0,0,0,216,128Z"/></svg></span><span class="al">PROFILE</span></button>
-<a class="ap" id="apX" href="https://x.com/osumin0405" target="_blank" rel="noopener"><span class="ai"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M215,219.85a8,8,0,0,1-7,4.15H160a8,8,0,0,1-6.75-3.71l-40.49-63.63L53.92,221.38a8,8,0,0,1-11.84-10.76l61.77-68L41.25,44.3A8,8,0,0,1,48,32H96a8,8,0,0,1,6.75,3.71l40.49,63.63,58.84-64.72a8,8,0,0,1,11.84,10.76l-61.77,67.95,62.6,98.38A8,8,0,0,1,215,219.85Z"/></svg></span><span class="al">X</span></a>
-<a class="ap" href="#links"><span class="ai"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM115.7,192.49a43.31,43.31,0,0,1-55-66.43l25.37-25.37a43.35,43.35,0,0,1,61.25,0,42.9,42.9,0,0,1,9.95,15.43,8,8,0,1,1-15,5.6A27.33,27.33,0,0,0,97.37,112L72,137.37a27.32,27.32,0,0,0,34.68,41.91,8,8,0,1,1,9,13.21Zm79.61-62.55-25.37,25.37A43,43,0,0,1,139.32,168h0a43.35,43.35,0,0,1-40.53-28.12,8,8,0,1,1,15-5.6A27.35,27.35,0,0,0,139.28,152h0a27.14,27.14,0,0,0,19.32-8L184,118.63a27.32,27.32,0,0,0-34.68-41.91,8,8,0,1,1-9-13.21,43.32,43.32,0,0,1,55,66.43Z"/></svg></span><span class="al">LINKS</span></a>
 <a class="ap" href="#movie"><span class="ai"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM184,56h32V72H184ZM72,200H40V184H72ZM72,72H40V56H72Zm48,128H88V184h32Zm0-128H88V56h32Zm48,128H136V184h32Zm0-128H136V56h32Zm48,128H184V184h32v16Z"/></svg></span><span class="al">ARCHIVE</span></a>
 <a class="ap" href="#gallery"><span class="ai"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM156,88a12,12,0,1,1-12,12A12,12,0,0,1,156,88Zm60,112H40V160.69l46.34-46.35a8,8,0,0,1,11.32,0h0L165,181.66a8,8,0,0,0,11.32-11.32l-17.66-17.65L173,138.34a8,8,0,0,1,11.31,0L216,170.07V200Z"/></svg></span><span class="al">GALLERY</span></a>
-<a class="ap" id="apS" href="https://suzuri.jp/osumin0405" target="_blank" rel="noopener"><span class="ai"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M231.69,93.81,217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.81A7.94,7.94,0,0,0,24,96v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96A7.94,7.94,0,0,0,231.69,93.81ZM88,112a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8H88Zm64,0a24,24,0,0,1-48,0v-8h48Zm64,0a24,24,0,0,1-11.07,20.2,8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48Z"/></svg></span><span class="al">SHOP</span></a>
+<a class="ap" href="#calendar"><span class="ai"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208ZM96,136a8,8,0,1,1-8-8A8,8,0,0,1,96,136Zm40,0a8,8,0,1,1-8-8A8,8,0,0,1,136,136Zm40,0a8,8,0,1,1-8-8A8,8,0,0,1,176,136ZM96,176a8,8,0,1,1-8-8A8,8,0,0,1,96,176Zm40,0a8,8,0,1,1-8-8A8,8,0,0,1,136,176Z"/></svg></span><span class="al">CALENDAR</span></a>
 <a class="ap" href="#play"><span class="ai"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M240,96a8,8,0,0,1-8,8H216v16a8,8,0,0,1-16,0V104H184a8,8,0,0,1,0-16h16V72a8,8,0,0,1,16,0V88h16A8,8,0,0,1,240,96ZM144,56h8v8a8,8,0,0,0,16,0V56h8a8,8,0,0,0,0-16h-8V32a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16Zm65.14,94.33A88.07,88.07,0,0,1,105.67,46.86a8,8,0,0,0-10.6-9.06A96,96,0,1,0,218.2,160.93a8,8,0,0,0-9.06-10.6Z"/></svg></span><span class="al">今日の運勢</span></a>
+<a class="ap" href="#message"><span class="ai"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224 48H32a8 8 0 0 0-8 8v136a16 16 0 0 0 16 16h176a16 16 0 0 0 16-16V56a8 8 0 0 0-8-8Zm-96 85.2L65.7 76h124.6Z"/></svg></span><span class="al">MESSAGE</span></a>
+<a class="ap" href="#links"><span class="ai"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM115.7,192.49a43.31,43.31,0,0,1-55-66.43l25.37-25.37a43.35,43.35,0,0,1,61.25,0,42.9,42.9,0,0,1,9.95,15.43,8,8,0,1,1-15,5.6A27.33,27.33,0,0,0,97.37,112L72,137.37a27.32,27.32,0,0,0,34.68,41.91,8,8,0,1,1,9,13.21Zm79.61-62.55-25.37,25.37A43,43,0,0,1,139.32,168h0a43.35,43.35,0,0,1-40.53-28.12,8,8,0,1,1,15-5.6A27.35,27.35,0,0,0,139.28,152h0a27.14,27.14,0,0,0,19.32-8L184,118.63a27.32,27.32,0,0,0-34.68-41.91,8,8,0,1,1-9-13.21,43.32,43.32,0,0,1,55,66.43Z"/></svg></span><span class="al">LINKS</span></a>
+<a class="ap" id="apX" href="https://x.com/osumin0405" target="_blank" rel="noopener"><span class="ai"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M215,219.85a8,8,0,0,1-7,4.15H160a8,8,0,0,1-6.75-3.71l-40.49-63.63L53.92,221.38a8,8,0,0,1-11.84-10.76l61.77-68L41.25,44.3A8,8,0,0,1,48,32H96a8,8,0,0,1,6.75,3.71l40.49,63.63,58.84-64.72a8,8,0,0,1,11.84,10.76l-61.77,67.95,62.6,98.38A8,8,0,0,1,215,219.85Z"/></svg></span><span class="al">X</span></a>
+<a class="ap" id="apS" href="https://suzuri.jp/osumin0405" target="_blank" rel="noopener"><span class="ai"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M231.69,93.81,217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.81A7.94,7.94,0,0,0,24,96v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96A7.94,7.94,0,0,0,231.69,93.81ZM88,112a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8H88Zm64,0a24,24,0,0,1-48,0v-8h48Zm64,0a24,24,0,0,1-11.07,20.2,8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48Z"/></svg></span><span class="al">SHOP</span></a>
   </div>
 </section>
 <style>
 .apps{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 10px;max-width:460px;margin:0 auto}
-.ap{width:calc(25% - 8px);display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:#fff;background:none;border:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ap{width:calc(33.333% - 10px);display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:#fff;background:none;border:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ap .ai{width:100%;max-width:76px;aspect-ratio:1;border-radius:24px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#fff,#e6d9fb);color:#8a56e0;border:3px solid #fff;box-shadow:0 8px 20px rgba(20,10,60,.4),0 0 22px rgba(183,156,242,.55);transition:transform .2s}
 .ap .ai svg{width:44%;height:44%}
 .ap:active .ai{transform:scale(.92)}
@@ -278,6 +291,41 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 </section>
 </div>
 
+<div class="tab" data-tab="calendar" hidden>
+<style>
+.cal{max-width:560px;margin:0 auto}
+.cal .ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;color:#fff}
+.cal .ch b{font-size:20px;letter-spacing:.12em}
+.cal .ch button{background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.5);color:#fff;width:40px;height:40px;border-radius:50%;font-size:18px;cursor:pointer}
+.cal .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;background:rgba(255,255,255,.92);border-radius:22px;padding:12px 8px}
+.cal .wd{font-size:10px;text-align:center;color:#8d7ccc;letter-spacing:.05em;padding-bottom:2px}
+.cal .dy{position:relative;aspect-ratio:1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:5px;font-size:13px;color:#3a2c70;background:transparent}
+.cal .dy.td{outline:2px solid #b79cf2}
+.cal .dy.me{background:linear-gradient(160deg,#fff0c4,#ffd36b)}
+.cal .dy i{display:flex;gap:2px;margin-top:3px;flex-wrap:wrap;justify-content:center;max-width:90%}
+.cal .dy i s{width:6px;height:6px;border-radius:50%;display:block}
+.cal .lg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:12px 0;font-size:12px;color:#e8defc}
+.cal .lg span{display:flex;align-items:center;gap:5px}.cal .lg s{width:9px;height:9px;border-radius:50%;display:block}
+.cal .ev{display:grid;gap:8px;margin-top:6px}
+.cal .ev div{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.92);border-radius:16px;padding:10px 14px;color:#3a2c70;font-size:14px;line-height:1.6}
+.cal .ev b{min-width:54px;color:#6f4fd0}.cal .ev em{font-style:normal;font-size:11px;padding:2px 8px;border-radius:99px;color:#fff;white-space:nowrap;margin-top:2px}
+.cal .ev p{overflow-wrap:anywhere;flex:1}
+.cal .none{text-align:center;color:#e8defc;font-size:14px;margin:10px 0}
+.cal .eki{margin-top:22px}
+.cal .eki h3{font-size:16px;letter-spacing:.14em;color:#6f4fd0;margin-bottom:8px}.cal .eki p{font-size:14px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<section class="sec">
+  <h2 class="ttl h">CALENDAR</h2><p class="sub">配信とイベントのよてい</p>
+  <div class="cal">
+    <div class="ch"><button type="button" id="cPrev" aria-label="前の月">‹</button><b id="cTtl"></b><button type="button" id="cNext" aria-label="次の月">›</button></div>
+    <div class="cg" id="cGrid"></div>
+    <div class="lg"><span><s style="background:#ffc34d"></s>メーター停止(スターズ)</span><span><s style="background:#b79cf2"></s>メタスト</span><span><s style="background:#ff9ec7"></s>ランキング</span><span><s style="background:#6fc7f5"></s>駅ポス</span><span><s style="background:#8d7ccc"></s>配信</span></div>
+    <div class="ev" id="cEv"></div>
+    <div class="card eki" id="cEki" hidden><h3>駅ポス掲載日程</h3><p id="cEkiT"></p></div>
+  </div>
+</section>
+</div>
+
 <div class="tab" data-tab="play" hidden>
 <style>
 .pl{max-width:640px;margin:0 auto;display:grid;gap:26px}
@@ -345,6 +393,7 @@ textarea{width:100%;border:2px solid var(--pur2);border-radius:16px;padding:14px
     <a class="btn" id="lm" href="https://www.mirrativ.com/user/104139996" target="_blank" rel="noopener">Mirrativ</a>
     <a class="btn" id="ls" href="https://suzuri.jp/osumin0405" target="_blank" rel="noopener">SHOP（SUZURI）</a>
     <a class="btn o" id="lx" href="https://x.com/osumin0405">X (Twitter)</a>
+    <a class="btn o" id="lx2" href="https://x.com/submin_osumin" target="_blank" rel="noopener">X（チアリ限定アカウント）</a>
     <a class="btn o" id="lt" href="https://www.tiktok.com/@osumin0405" target="_blank" rel="noopener">TikTok</a>
     <div class="card app" id="appCard" hidden><h3>アプリみたいに使う</h3>
       <p id="appTxt"></p>
@@ -356,12 +405,12 @@ textarea{width:100%;border:2px solid var(--pur2);border-radius:16px;padding:14px
 <div class="pdiv" aria-hidden="true"><i class="pw"></i><i class="pw"></i><i class="pw"></i><i class="pw"></i><i class="pw"></i></div>
 <footer>
 <style>
-.fnav[hidden]{display:none}.fnav{display:flex;justify-content:center;gap:6px;max-width:460px;margin:0 auto 18px;padding:0 8px}
-.fnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:#e2d4fb;font-size:10px;letter-spacing:.06em}
-.fnav a span{width:100%;max-width:50px;aspect-ratio:1;border-radius:17px;display:flex;align-items:center;justify-content:center;background:rgba(183,156,242,.28);border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.fnav[hidden]{display:none}.fnav{display:flex;justify-content:center;gap:2px;max-width:460px;margin:0 auto 18px;padding:0 8px}
+.fnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:#e2d4fb;font-size:9px;letter-spacing:0}
+.fnav a span{width:100%;max-width:44px;aspect-ratio:1;border-radius:15px;display:flex;align-items:center;justify-content:center;background:rgba(183,156,242,.28);border:1.5px solid rgba(255,255,255,.55);color:#fff}
 .fnav a svg{width:46%;height:46%}
 </style>
-<nav class="fnav" aria-label="ページ移動"><a href="#home"><span class="fi"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M218.8 103.7 138.8 31a16 16 0 0 0-21.6 0l-80 72.7A16 16 0 0 0 32 115.5V208a16 16 0 0 0 16 16h48a8 8 0 0 0 8-8v-48h48v48a8 8 0 0 0 8 8h48a16 16 0 0 0 16-16v-92.5a16 16 0 0 0-5.2-11.8Z"/></svg></span>HOME</a><a href="#movie"><span class="fi"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM184,56h32V72H184ZM72,200H40V184H72ZM72,72H40V56H72Zm48,128H88V184h32Zm0-128H88V56h32Zm48,128H136V184h32Zm0-128H136V56h32Zm48,128H184V184h32v16Z"/></svg></span>MOVIE</a><a href="#gallery"><span class="fi"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM156,88a12,12,0,1,1-12,12A12,12,0,0,1,156,88Zm60,112H40V160.69l46.34-46.35a8,8,0,0,1,11.32,0h0L165,181.66a8,8,0,0,0,11.32-11.32l-17.66-17.65L173,138.34a8,8,0,0,1,11.31,0L216,170.07V200Z"/></svg></span>GALLERY</a><a href="#play"><span class="fi"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M240,96a8,8,0,0,1-8,8H216v16a8,8,0,0,1-16,0V104H184a8,8,0,0,1,0-16h16V72a8,8,0,0,1,16,0V88h16A8,8,0,0,1,240,96ZM144,56h8v8a8,8,0,0,0,16,0V56h8a8,8,0,0,0,0-16h-8V32a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16Zm65.14,94.33A88.07,88.07,0,0,1,105.67,46.86a8,8,0,0,0-10.6-9.06A96,96,0,1,0,218.2,160.93a8,8,0,0,0-9.06-10.6Z"/></svg></span>PLAY</a><a href="#message"><span class="fi"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224 48H32a8 8 0 0 0-8 8v136a16 16 0 0 0 16 16h176a16 16 0 0 0 16-16V56a8 8 0 0 0-8-8Zm-96 85.2L65.7 76h124.6Z"/></svg></span>MESSAGE</a><a href="#links"><span class="fi"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM115.7,192.49a43.31,43.31,0,0,1-55-66.43l25.37-25.37a43.35,43.35,0,0,1,61.25,0,42.9,42.9,0,0,1,9.95,15.43,8,8,0,1,1-15,5.6A27.33,27.33,0,0,0,97.37,112L72,137.37a27.32,27.32,0,0,0,34.68,41.91,8,8,0,1,1,9,13.21Zm79.61-62.55-25.37,25.37A43,43,0,0,1,139.32,168h0a43.35,43.35,0,0,1-40.53-28.12,8,8,0,1,1,15-5.6A27.35,27.35,0,0,0,139.28,152h0a27.14,27.14,0,0,0,19.32-8L184,118.63a27.32,27.32,0,0,0-34.68-41.91,8,8,0,1,1-9-13.21,43.32,43.32,0,0,1,55,66.43Z"/></svg></span>LINKS</a></nav>
+<nav class="fnav" aria-label="ページ移動"><a href="#home"><span class="fi"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M218.8 103.7 138.8 31a16 16 0 0 0-21.6 0l-80 72.7A16 16 0 0 0 32 115.5V208a16 16 0 0 0 16 16h48a8 8 0 0 0 8-8v-48h48v48a8 8 0 0 0 8 8h48a16 16 0 0 0 16-16v-92.5a16 16 0 0 0-5.2-11.8Z"/></svg></span>HOME</a><a href="#movie"><span class="fi"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM184,56h32V72H184ZM72,200H40V184H72ZM72,72H40V56H72Zm48,128H88V184h32Zm0-128H88V56h32Zm48,128H136V184h32Zm0-128H136V56h32Zm48,128H184V184h32v16Z"/></svg></span>MOVIE</a><a href="#gallery"><span class="fi"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM156,88a12,12,0,1,1-12,12A12,12,0,0,1,156,88Zm60,112H40V160.69l46.34-46.35a8,8,0,0,1,11.32,0h0L165,181.66a8,8,0,0,0,11.32-11.32l-17.66-17.65L173,138.34a8,8,0,0,1,11.31,0L216,170.07V200Z"/></svg></span>GALLERY</a><a href="#calendar"><span class="fi"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"/></svg></span>CALENDAR</a><a href="#play"><span class="fi"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M240,96a8,8,0,0,1-8,8H216v16a8,8,0,0,1-16,0V104H184a8,8,0,0,1,0-16h16V72a8,8,0,0,1,16,0V88h16A8,8,0,0,1,240,96ZM144,56h8v8a8,8,0,0,0,16,0V56h8a8,8,0,0,0,0-16h-8V32a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16Zm65.14,94.33A88.07,88.07,0,0,1,105.67,46.86a8,8,0,0,0-10.6-9.06A96,96,0,1,0,218.2,160.93a8,8,0,0,0-9.06-10.6Z"/></svg></span>PLAY</a><a href="#message"><span class="fi"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224 48H32a8 8 0 0 0-8 8v136a16 16 0 0 0 16 16h176a16 16 0 0 0 16-16V56a8 8 0 0 0-8-8Zm-96 85.2L65.7 76h124.6Z"/></svg></span>MESSAGE</a><a href="#links"><span class="fi"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM115.7,192.49a43.31,43.31,0,0,1-55-66.43l25.37-25.37a43.35,43.35,0,0,1,61.25,0,42.9,42.9,0,0,1,9.95,15.43,8,8,0,1,1-15,5.6A27.33,27.33,0,0,0,97.37,112L72,137.37a27.32,27.32,0,0,0,34.68,41.91,8,8,0,1,1,9,13.21Zm79.61-62.55-25.37,25.37A43,43,0,0,1,139.32,168h0a43.35,43.35,0,0,1-40.53-28.12,8,8,0,1,1,15-5.6A27.35,27.35,0,0,0,139.28,152h0a27.14,27.14,0,0,0,19.32-8L184,118.63a27.32,27.32,0,0,0-34.68-41.91,8,8,0,1,1-9-13.21,43.32,43.32,0,0,1,55,66.43Z"/></svg></span>LINKS</a></nav>
 <style>
 footer{text-align:center;padding:16px 16px 34px;font-size:13px;color:#e2d4fb}
 footer img{width:120px;margin:0 auto 8px}
@@ -374,13 +423,14 @@ footer img{width:120px;margin:0 auto 8px}
 
 <nav class="bar" id="bar">
 <style>
-.bar{position:fixed;left:0;right:0;top:calc(44px + env(safe-area-inset-top));z-index:30;display:grid;grid-template-columns:repeat(6,1fr);background:rgba(36,26,77,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(217,200,245,.3)}
-.bar button{background:none;border:0;font:inherit;font-size:11px;letter-spacing:.03em;color:#bfa9ee;padding:12px 0 11px;cursor:pointer}
+.bar{position:fixed;left:0;right:0;top:calc(44px + env(safe-area-inset-top));z-index:30;display:grid;grid-template-columns:repeat(7,1fr);background:rgba(36,26,77,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(217,200,245,.3)}
+.bar button{background:none;border:0;font:inherit;font-size:10px;letter-spacing:0;color:#bfa9ee;padding:12px 0 11px;cursor:pointer}
 .bar button.on{color:#fff;box-shadow:inset 0 -3px 0 #b79cf2}
 </style>
   <button type="button" data-go="home">HOME</button>
   <button type="button" data-go="movie">MOVIE</button>
   <button type="button" data-go="gallery">GALLERY</button>
+  <button type="button" data-go="calendar">CALENDAR</button>
   <button type="button" data-go="play">PLAY</button>
   <button type="button" data-go="message">MESSAGE</button>
   <button type="button" data-go="links">LINKS</button>
@@ -546,6 +596,7 @@ function splitTxt(el){var t=el.textContent;el.textContent='';[].forEach.call(t,f
       document.getElementById('notice').textContent=d.notice||'';
       
       document.getElementById('sched').innerHTML=sc.map(function(x){return '<li><b>'+esc(x.d||'')+'</b><span>'+esc(x.t)+'</span></li>'}).join('')}
+    if(window.__cal)window.__cal(d);
     if(d.mirrativ){document.getElementById('lm').href=d.mirrativ;document.getElementById('htag').href=d.mirrativ}
     if(d.shop){document.getElementById('ls').href=d.shop;document.getElementById('apS').href=d.shop}
     if(d.tiktok)document.getElementById('lt').href=d.tiktok;
@@ -716,6 +767,31 @@ function mkFeathers(box,n,seed,even){
     e.className='fth f2 bu';
     e.style.cssText='left:'+(38+r()*24).toFixed(1)+'%;top:'+(42+r()*18).toFixed(1)+'%;width:'+z.toFixed(0)+'px;height:'+z.toFixed(0)+'px;--o:'+(.35+r()*.4).toFixed(2)+';--r0:'+(r()*360).toFixed(0)+'deg;--r1:'+(r()*360+200).toFixed(0)+'deg;--dx:'+(Math.cos(a)*rd).toFixed(0)+'px;--dy:'+(Math.sin(a)*rd*.8-120-r()*90).toFixed(0)+'px;--du:'+(4+r()*2.4).toFixed(1)+'s;--dl:'+(3.9+r()*.9).toFixed(2)+'s';
     ob.appendChild(e)}
+})();
+
+(function(){
+  var K={meter:['メーター停止','#ffc34d'],meta:['メタスト','#b79cf2'],rank:['ランキング','#ff9ec7'],eki:['駅ポス','#6fc7f5'],live:['配信','#8d7ccc']};
+  var ev=[],eki='',now=new Date(),y=now.getFullYear(),m=now.getMonth();
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function p2(n){return(n<10?'0':'')+n}
+  function draw(){
+    var g=document.getElementById('cGrid');if(!g)return;
+    document.getElementById('cTtl').textContent=y+'.'+p2(m+1);
+    var f=new Date(y,m,1).getDay(),dm=new Date(y,m+1,0).getDate(),pre=y+'-'+p2(m+1)+'-',out='',i;
+    ['日','月','火','水','木','金','土'].forEach(function(w){out+='<div class="wd">'+w+'</div>'});
+    for(i=0;i<f;i++)out+='<div></div>';
+    var tdk=now.getFullYear()+'-'+p2(now.getMonth()+1)+'-'+p2(now.getDate());
+    for(i=1;i<=dm;i++){var key=pre+p2(i),L=ev.filter(function(e){return e.d===key}),me=L.some(function(e){return e.k==='meter'});
+      out+='<div class="dy'+(key===tdk?' td':'')+(me?' me':'')+'">'+i+(L.length?'<i>'+L.map(function(e){return'<s style="background:'+(K[e.k]||K.live)[1]+'"></s>'}).join('')+'</i>':'')+'</div>'}
+    g.innerHTML=out;
+    var M=ev.filter(function(e){return e.d.indexOf(pre)===0}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});
+    document.getElementById('cEv').innerHTML=M.length?M.map(function(e){var k=K[e.k]||K.live;return'<div><b>'+parseInt(e.d.slice(8),10)+'日</b><em style="background:'+k[1]+'">'+k[0]+'</em><p>'+esc(e.t)+'</p></div>'}).join(''):'<p class="none">この月のよていは、まだありません</p>'
+  }
+  function go(n){m+=n;if(m<0){m=11;y--}if(m>11){m=0;y++}draw()}
+  window.__cal=function(d){ev=(d.cal||[]).filter(function(e){return e&&/^\d{4}-\d{2}-\d{2}$/.test(e.d||'')});eki=d.eki||'';
+    var b=document.getElementById('cEki');b.hidden=!eki;document.getElementById('cEkiT').textContent=eki;draw()};
+  document.getElementById('cPrev').onclick=function(){go(-1)};document.getElementById('cNext').onclick=function(){go(1)};
+  draw()
 })();
 </script>
 </body>
