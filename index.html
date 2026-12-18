@@ -110,11 +110,10 @@ main{position:relative;z-index:1;padding-top:calc(88px + env(safe-area-inset-top
 .stage .fr .m{position:absolute;width:30%;right:-5%;bottom:-6%;filter:drop-shadow(0 8px 12px rgba(20,10,60,.45));animation:fl 4.5s ease-in-out infinite}
 .stage .fr .c{position:absolute;width:30%;left:-5%;top:-5%;filter:drop-shadow(0 8px 12px rgba(20,10,60,.45));animation:fl 5.2s ease-in-out infinite reverse}
 @keyframes fl{50%{transform:translateY(-9px)}}
-.stage .fr .wl{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);margin:0;display:flex;align-items:center;gap:12px;max-width:92%;padding:11px 26px 11px 28px;border-radius:18px;white-space:nowrap;font-size:clamp(26px,8vw,36px);font-weight:600;letter-spacing:.2em;color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(183,156,242,.08));border:1.5px solid rgba(255,255,255,.6);box-shadow:0 6px 22px rgba(60,30,130,.16),inset 0 1px 0 rgba(255,255,255,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);text-shadow:0 1px 3px rgba(90,50,170,.85),0 0 12px rgba(120,80,210,.6);pointer-events:none;animation:wlf 4.6s ease-in-out infinite}
-.stage .fr .wl::after{content:"\2726";position:absolute;right:-6px;top:-12px;font-size:20px;color:#a77ee8;text-shadow:0 0 6px #fff,0 0 12px #d9c8f5;animation:wls 2.4s ease-in-out infinite}
-.stage .fr .wl i{font-style:normal;font-size:.55em;-webkit-text-fill-color:#b48cf0;opacity:.9}
-@keyframes wlf{50%{transform:translateX(-50%) translateY(-5px)}}
-@keyframes wls{50%{transform:scale(.5) rotate(40deg);opacity:.5}}
+.stage .fr .wl{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);margin:0;display:flex;align-items:center;gap:10px;padding:9px 22px 9px 24px;border-radius:99px;white-space:nowrap;font-size:clamp(17px,5vw,21px);font-weight:600;letter-spacing:.28em;color:#6a3fc4;background:linear-gradient(180deg,#fff,#efe6ff);border:2px solid #fff;box-shadow:0 8px 22px rgba(30,15,80,.4),0 0 22px rgba(183,156,242,.7);pointer-events:none;animation:wlf 4.6s ease-in-out infinite}
+.stage .fr .wl::before,.stage .fr .wl::after{content:"";width:16px;height:16px;flex:none;background:linear-gradient(160deg,#b48cf0,#7a4fd6);-webkit-mask:url(img/m-feather2.svg) center/contain no-repeat;mask:url(img/m-feather2.svg) center/contain no-repeat}
+.stage .fr .wl::before{order:-1;transform:scaleX(-1) rotate(-20deg)}.stage .fr .wl::after{transform:rotate(20deg)}
+@keyframes wlf{50%{transform:translateX(-50%) translateY(-4px)}}
 .stage .fr .wl:empty{display:none}
 </style>
 <header class="hero" id="hero">
@@ -136,7 +135,7 @@ main{position:relative;z-index:1;padding-top:calc(88px + env(safe-area-inset-top
   <div class="np"><span class="en">OSUMIN</span><b>おすみん</b><span class="rl">Mirrativ 配信者</span></div>
 </div>
 <style>
-.stage .np{margin-top:30px;text-align:center;color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px}
+.stage .np{margin-top:52px;text-align:center;color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px}
 .stage .np .en{font-size:12px;letter-spacing:.42em;color:#d9c8f5;padding-left:.42em}
 .stage .np b{font-size:clamp(34px,10vw,48px);font-weight:500;letter-spacing:.12em;padding-left:.12em;text-shadow:0 0 20px rgba(183,156,242,.9)}
 .stage .np .rl{font-size:14px;letter-spacing:.16em;color:#e2d4fb;white-space:nowrap}
