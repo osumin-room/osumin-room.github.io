@@ -53,6 +53,7 @@ label{display:block;font-size:14px;margin:12px 0 4px;font-weight:500}
     <button class="tile" data-v="v-news"><i>📣</i>お知らせ</button>
     <button class="tile" data-v="v-sch"><i>🗓</i>配信予定</button>
     <button class="tile" data-v="v-cal"><i>📅</i>カレンダー</button>
+    <button class="tile" data-v="v-wl"><i>🌙</i>ホームの絵の言葉</button>
     <button class="tile" data-v="v-ab"><i>📝</i>自己紹介</button>
     <button class="tile" data-v="v-gl"><i>🖼</i>ギャラリー</button>
     <button class="tile" data-v="v-ln"><i>🔗</i>リンク</button>
@@ -94,6 +95,15 @@ label{display:block;font-size:14px;margin:12px 0 4px;font-weight:500}
     <button class="btn o" id="addcal" type="button" style="margin-top:6px">＋ 1行ふやす</button>
     <label style="margin-top:14px">駅ポス掲載日程（カレンダーの下に出ます）</label>
     <textarea id="eki" rows="5" placeholder="例：12/20〜 渋谷駅"></textarea>
+    <button class="btn save" type="button">保存する</button><p class="st"></p>
+  </div>
+</div>
+
+<div id="v-wl" class="view" hidden>
+  <button class="back">← もどる</button>
+  <div class="card">
+    <label for="wl">ホームの絵にそえる言葉（空にすると非表示）</label><input id="wl" maxlength="20" placeholder="例：ようこそ / おかえり">
+    <p style="font-size:13px;color:#7a6aa8;margin:6px 0 0">絵を入れかえたときは、ここで言葉も変えられます。</p>
     <button class="btn save" type="button">保存する</button><p class="st"></p>
   </div>
 </div>
@@ -154,7 +164,7 @@ function show(id){['login','home'].concat([].map.call(document.querySelectorAll(
 function enter(pw){
   return rpc('osu_texts_admin',{p_pass:pw,p_action:'get'}).then(function(d){
     PW=pw;T=d||{};try{localStorage.setItem('osu_pw',pw)}catch(e){}
-    $('nt').value=T.notice||'';$('ab').value=T.about||'';var F=T.pf||{};$('pb').value=F.b||'';$('pt').value=F.t||'';$('pl').value=F.l||'';$('pw2').value=F.w||'';$('ot').value=T.ot||'';var G=T.gc||{};[].forEach.call(document.querySelectorAll('.gr input'),function(i){i.value=G[i.dataset.k]||''});$('lm').value=T.mirrativ||'';$('lx').value=T.x||'';$('lsh').value=T.shop||'';$('ltt').value=T.tiktok||'';
+    $('nt').value=T.notice||'';$('ab').value=T.about||'';var F=T.pf||{};$('pb').value=F.b||'';$('pt').value=F.t||'';$('pl').value=F.l||'';$('pw2').value=F.w||'';$('ot').value=T.ot||'';$('wl').value=(typeof T.wl==='string')?T.wl:'ようこそ';var G=T.gc||{};[].forEach.call(document.querySelectorAll('.gr input'),function(i){i.value=G[i.dataset.k]||''});$('lm').value=T.mirrativ||'';$('lx').value=T.x||'';$('lsh').value=T.shop||'';$('ltt').value=T.tiktok||'';
     sched(T.schedule&&T.schedule.length?T.schedule:[{d:'',t:''}]);calr(T.cal&&T.cal.length?T.cal:[{d:'',k:'live',t:''}]);$('eki').value=T.eki||'';show('home');unread();
   });
 }
@@ -171,7 +181,7 @@ $('go').onclick=function(){$('ls').textContent='確認中…';enter($('pw').valu
 [].forEach.call(document.querySelectorAll('.back'),function(b){b.onclick=function(){show('home');unread()}});
 [].forEach.call(document.querySelectorAll('.save'),function(b){b.onclick=function(){
   var st=b.parentNode.querySelector('.st'),n=JSON.parse(JSON.stringify(T));
-  n.notice=$('nt').value.trim();n.about=$('ab').value.trim();n.pf={b:$('pb').value.trim(),t:$('pt').value.trim(),l:$('pl').value.trim(),w:$('pw2').value.trim()};n.ot=$('ot').value.trim();n.mirrativ=$('lm').value.trim();n.x=$('lx').value.trim();n.shop=$('lsh').value.trim();n.tiktok=$('ltt').value.trim();
+  n.notice=$('nt').value.trim();n.about=$('ab').value.trim();n.pf={b:$('pb').value.trim(),t:$('pt').value.trim(),l:$('pl').value.trim(),w:$('pw2').value.trim()};n.ot=$('ot').value.trim();n.wl=$('wl').value.trim();n.mirrativ=$('lm').value.trim();n.x=$('lx').value.trim();n.shop=$('lsh').value.trim();n.tiktok=$('ltt').value.trim();
   n.gc={};[].forEach.call(document.querySelectorAll('.gr input'),function(i){var v=i.value.trim();if(v)n.gc[i.dataset.k]=v});
   n.cal=readC();n.eki=$('eki').value.trim();n.schedule=readS().filter(function(x){return x.t||x.d});
   st.textContent='保存中…';
