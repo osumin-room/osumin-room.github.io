@@ -110,9 +110,10 @@ main{position:relative;z-index:1;padding-top:calc(88px + env(safe-area-inset-top
 .stage .fr .m{position:absolute;width:30%;right:-5%;bottom:-6%;filter:drop-shadow(0 8px 12px rgba(20,10,60,.45));animation:fl 4.5s ease-in-out infinite}
 .stage .fr .c{position:absolute;width:30%;left:-5%;top:-5%;filter:drop-shadow(0 8px 12px rgba(20,10,60,.45));animation:fl 5.2s ease-in-out infinite reverse}
 @keyframes fl{50%{transform:translateY(-9px)}}
-@font-face{font-family:"ShipporiMincho";src:url(fonts/shippori-mincho-kana.woff2) format("woff2");font-display:swap}
-.stage .fr .wl{position:absolute;left:30%;top:55%;transform:translate(-50%,-50%);margin:0;padding:20px 34px 18px;white-space:nowrap;font-family:"ShipporiMincho","Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(22px,6.6vw,28px);font-weight:600;letter-spacing:.22em;text-indent:.22em;color:#6a3fc4;background:#f6f0ff;border-radius:99px;isolation:isolate;pointer-events:none;filter:drop-shadow(0 6px 14px rgba(60,30,130,.28)) drop-shadow(0 0 12px rgba(217,200,245,.9));animation:wlf 5s ease-in-out infinite}
-.stage .fr .wl::before,.stage .fr .wl::after{content:"";position:absolute;z-index:-1;border-radius:50%;background:#f6f0ff}
+@font-face{font-family:"MochiyPopP";src:url(fonts/mochiy-pop-p-one-kana.woff2) format("woff2");font-display:swap}
+.stage .fr .wl{position:absolute;left:32%;top:55%;transform:translate(-50%,-50%);margin:0;padding:20px 22px 18px;white-space:nowrap;font-family:"MochiyPopP","Hiragino Maru Gothic ProN",sans-serif;font-size:clamp(20px,6vw,26px);font-weight:400;letter-spacing:.1em;color:#a77ee8;text-shadow:0 0 1px #fff,2px 2px 0 #f3c9ea,0 0 12px rgba(167,126,232,.5);background:#fff;border-radius:99px;isolation:isolate;pointer-events:none;filter:drop-shadow(0 6px 14px rgba(60,30,130,.28)) drop-shadow(0 0 12px rgba(217,200,245,.9));animation:wlf 5s ease-in-out infinite}
+.stage .fr .wl::before,.stage .fr .wl::after{content:"";position:absolute;z-index:-1;border-radius:50%;background:#fff}
+.stage .fr .wl #wlt::before,.stage .fr .wl #wlt::after{font-size:.55em;vertical-align:.35em;margin:0 4px;text-shadow:none}.stage .fr .wl #wlt::before{content:"\2726";color:#ffb3dd}.stage .fr .wl #wlt::after{content:"\2727";color:#b48cf0}
 .stage .fr .wl::before{width:52%;aspect-ratio:1;left:10%;top:-34%}
 .stage .fr .wl::after{width:42%;aspect-ratio:1;right:12%;top:-26%}
 @keyframes wlf{50%{transform:translate(-50%,calc(-50% - 4px))}}
@@ -130,7 +131,7 @@ main{position:relative;z-index:1;padding-top:calc(88px + env(safe-area-inset-top
 <div class="stage">
   <div class="fr">
     <img class="p" src="img/dress.webp" alt="おすみんのイラスト">
-    <p class="wl" id="wl">ようこそ</p>
+    <p class="wl" id="wl"><span id="wlt">ようこそ</span></p>
     <img class="c" src="img/goth.webp" alt="">
     <img class="m" src="img/mascot.webp" alt="">
   </div>
@@ -431,7 +432,7 @@ footer img{width:120px;margin:0 auto 8px}
 </style>
   <img src="img/mascot.webp" alt="">
   <p>© おすみん</p>
-  <details class="cr"><summary>CREDIT</summary><ul><li>フォント（ようこそ） / <a href="https://github.com/fontdasu/ShipporiMincho" target="_top" rel="noopener noreferrer">しっぽり明朝（Shippori Mincho）</a>（SIL Open Font License 1.1）</li><li>アイコン（羽・足跡） / <a href="https://phosphoricons.com" target="_top" rel="noopener noreferrer">Phosphor Icons</a>（MIT License）</li><li style="user-select:all;-webkit-user-select:all;opacity:.8">https://phosphoricons.com</li><li>羽根 / Lorc（<a href="https://game-icons.net" target="_top" rel="noopener noreferrer">game-icons.net</a>、CC BY 3.0）</li><li style="user-select:all;-webkit-user-select:all;opacity:.8">https://game-icons.net</li><li>翼 / <a href="https://github.com/jdecked/twemoji" target="_top" rel="noopener noreferrer">Twemoji</a>（© Twitter, Inc and other contributors、CC-BY 4.0）</li><li style="user-select:all;-webkit-user-select:all;opacity:.8">https://github.com/jdecked/twemoji</li><li>Font: Mochiy Pop One, Kiwi Maru / <a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a></li><li>ホームページ制作 / <a href="https://minatohiro-official.github.io/iroha-minto/" target="_blank" rel="noopener">イロハミント / IROHA MINTO</a>（湊音ヒロ）</li></ul></details>
+  <details class="cr"><summary>CREDIT</summary><ul><li>フォント（ようこそ） / <a href="https://github.com/fontdasu/Mochiypop" target="_top" rel="noopener noreferrer">モッチーポップ（Mochiy Pop P One）</a>（SIL Open Font License 1.1）</li><li>アイコン（羽・足跡） / <a href="https://phosphoricons.com" target="_top" rel="noopener noreferrer">Phosphor Icons</a>（MIT License）</li><li style="user-select:all;-webkit-user-select:all;opacity:.8">https://phosphoricons.com</li><li>羽根 / Lorc（<a href="https://game-icons.net" target="_top" rel="noopener noreferrer">game-icons.net</a>、CC BY 3.0）</li><li style="user-select:all;-webkit-user-select:all;opacity:.8">https://game-icons.net</li><li>翼 / <a href="https://github.com/jdecked/twemoji" target="_top" rel="noopener noreferrer">Twemoji</a>（© Twitter, Inc and other contributors、CC-BY 4.0）</li><li style="user-select:all;-webkit-user-select:all;opacity:.8">https://github.com/jdecked/twemoji</li><li>Font: Mochiy Pop One, Kiwi Maru / <a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a></li><li>ホームページ制作 / <a href="https://minatohiro-official.github.io/iroha-minto/" target="_blank" rel="noopener">イロハミント / IROHA MINTO</a>（湊音ヒロ）</li></ul></details>
 </footer>
 </main>
 
@@ -601,7 +602,7 @@ function splitTxt(el){var t=el.textContent;el.textContent='';[].forEach.call(t,f
   function rpc(n,b){return fetch(SB+n,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(function(r){if(!r.ok)throw 0;return r.json()})}
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   rpc('osu_texts_get').then(function(d){
-    if(typeof d.wl==='string'){document.getElementById('wl').textContent=d.wl}
+    if(typeof d.wl==='string'){document.getElementById('wlt').textContent=d.wl}
     if(d.ot){document.getElementById('otD').textContent=d.ot;document.getElementById('otT').hidden=false;document.getElementById('otD').hidden=false}
     if(d.pf){var dl=document.querySelector('.prf dl');var at=4;[['b','BIRTHDAY'],['t','LIVE TIME'],['l','LIKE']].forEach(function(k){var v=d.pf[k[0]];if(v){var dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k[1];dd.textContent=v;dl.insertBefore(dt,dl.children[at]);dl.insertBefore(dd,dl.children[at+1]);at+=2}});
       if(d.pf.w){var q=document.getElementById('pwd');q.textContent=d.pf.w;q.hidden=false}}
