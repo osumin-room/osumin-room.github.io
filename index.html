@@ -375,6 +375,7 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 textarea{width:100%;border:2px solid var(--pur2);border-radius:16px;padding:14px;font:inherit;font-size:16px;color:var(--ink);background:#fff;resize:vertical}
 .btn.tk small{display:block;font-size:13px;letter-spacing:.08em;margin-top:3px;opacity:.92}.btn.tk{padding:13px 18px}
 .btn{display:block;text-align:center;text-decoration:none;padding:18px;border-radius:99px;background:linear-gradient(90deg,var(--pur),var(--pur2));color:#fff;font-size:19px;letter-spacing:.1em;box-shadow:0 8px 18px rgba(20,10,60,.4)}
+.btn.pk{background:linear-gradient(90deg,#b99af0,#d3bff7);text-shadow:0 1px 2px rgba(110,70,190,.35)}
 .btn.o{background:#fff;color:var(--pur);border:2px solid var(--pur2)}
 .note{text-align:center;font-size:13px;color:#e2d4fb;margin-top:10px}
 .card .note{color:var(--ink);opacity:.7}
@@ -401,13 +402,13 @@ textarea{width:100%;border:2px solid var(--pur2);border-radius:16px;padding:14px
 <section class="sec">
   <h2 class="ttl h">LINKS</h2><p class="sub">あそびにきてね</p>
   <div class="lk">
-    <a class="btn tk" id="lk" href="https://www.mirrativ.com/coin_purchase?watchword_user=104139996" target="_blank" rel="noopener"><span>トクチャ合言葉</span><small>「おすみんといっしょ」</small></a>
     <a class="btn" id="lm" href="https://www.mirrativ.com/user/104139996" target="_blank" rel="noopener">Mirrativ</a>
-    <a class="btn" id="lw" href="https://www.amazon.jp/hz/wishlist/ls/1UMZTFYBOCXTX" target="_blank" rel="noopener">ほしい物リスト</a>
-    <a class="btn" id="ls" href="https://suzuri.jp/osumin0405" target="_blank" rel="noopener">SHOP（SUZURI）</a>
-    <a class="btn o" id="lx" href="https://x.com/osumin0405">X (Twitter)</a>
-    <a class="btn o" id="lx2" href="https://x.com/submin_osumin" target="_blank" rel="noopener">X（チアリ限定アカウント）</a>
-    <a class="btn o" id="lt" href="https://www.tiktok.com/@osumin0405" target="_blank" rel="noopener">TikTok</a>
+    <a class="btn tk" id="lk" href="https://www.mirrativ.com/coin_purchase?watchword_user=104139996" target="_blank" rel="noopener"><span>トクチャ合言葉</span><small>「おすみんといっしょ」</small></a>
+    <a class="btn" id="lx" href="https://x.com/osumin0405">X (Twitter)</a>
+    <a class="btn pk" id="lx2" href="https://x.com/submin_osumin" target="_blank" rel="noopener">X（チアリ限定アカウント）</a>
+    <a class="btn pk" id="lt" href="https://www.tiktok.com/@osumin0405" target="_blank" rel="noopener">TikTok</a>
+    <a class="btn o" id="ls" href="https://suzuri.jp/osumin0405" target="_blank" rel="noopener">SHOP（SUZURI）</a>
+    <a class="btn o" id="lw" href="https://www.amazon.jp/hz/wishlist/ls/1UMZTFYBOCXTX" target="_blank" rel="noopener">ほしい物リスト</a>
     <div class="card app" id="appCard" hidden><h3>アプリみたいに使う</h3>
       <p id="appTxt"></p>
       <button type="button" class="btn" id="appBtn" hidden>ホーム画面に追加</button></div>
@@ -711,7 +712,7 @@ function mkFeathers(box,n,seed,even){
     var xy=[[58,66],[63,64],[70,58],[75,55],[83,50],[89,46]];xy=xy.map(function(q,i){return [q[0]+(i%2?1.8:-1.8),q[1]+(i%2?2.6:-2.6)]});
     var pts=xy.map(function(q,i){return [q[0],q[1],(inw?225:45)+(i%2?-10:10)]});
     if(inw)pts.reverse();
-    pts.forEach(function(q,i){var e=document.createElement('i');e.className='pw';e.style.cssText='left:'+q[0]+'%;top:'+q[1]+'%;--a:'+q[2]+'deg;animation-delay:'+(4.2+i*.17).toFixed(2)+'s,7.2s';tr.appendChild(e)})}
+    pts.forEach(function(q,i){var e=document.createElement('i');e.className='pw';e.style.cssText='left:'+q[0]+'%;top:'+q[1]+'%;--a:'+q[2]+'deg;animation-delay:'+(4.2+i*.42).toFixed(2)+'s,7.9s';tr.appendChild(e)})}
 })();
 (function(){var op=document.getElementById('op');window.__slowOp=function(){if(!op||op.style.display==='none'||!op.getAnimations)return;op.getAnimations({subtree:true}).forEach(function(a){a.playbackRate=1})};window.__slowOp()})();
 (function(){
