@@ -111,9 +111,11 @@ main{position:relative;z-index:1;padding-top:calc(88px + env(safe-area-inset-top
 .stage .fr .c{position:absolute;width:30%;left:-5%;top:-5%;filter:drop-shadow(0 8px 12px rgba(20,10,60,.45));animation:fl 5.2s ease-in-out infinite reverse}
 @keyframes fl{50%{transform:translateY(-9px)}}
 @font-face{font-family:"MochiyPopP";src:url(fonts/mochiy-pop-p-one-kana.woff2) format("woff2");font-display:swap}
-.stage .fr .wl{position:absolute;left:32%;top:55%;transform:translate(-50%,-50%);margin:0;padding:17px 19px 15px;white-space:nowrap;font-family:"MochiyPopP","Hiragino Maru Gothic ProN",sans-serif;font-size:clamp(18px,5.3vw,23px);font-weight:400;letter-spacing:.1em;color:#a77ee8;text-shadow:0 0 1px #fff,1px 1px 0 #f3c9ea;isolation:isolate;pointer-events:none;opacity:.9;filter:drop-shadow(0 0 2px rgba(167,126,232,.7)) drop-shadow(0 0 10px rgba(217,200,245,.9));animation:wlf 6s ease-in-out infinite}
-.stage .fr .wl svg{position:absolute;z-index:-1;left:-9%;right:-9%;top:-26%;bottom:-30%;width:118%;height:156%;overflow:visible}
+.stage .fr .wl{position:absolute;left:32%;top:55%;transform:translate(-50%,-50%);margin:0;padding:17px 19px 15px;white-space:nowrap;font-family:"MochiyPopP","Hiragino Maru Gothic ProN",sans-serif;font-size:clamp(18px,5.3vw,23px);font-weight:400;letter-spacing:.1em;color:#a77ee8;text-shadow:0 0 1px #fff,1px 1px 0 #f3c9ea;background:#fff;border-radius:99px;isolation:isolate;pointer-events:none;opacity:.8;filter:drop-shadow(0 0 10px rgba(217,200,245,.95)) drop-shadow(0 2px 6px rgba(167,126,232,.25));animation:wlf 6s ease-in-out infinite}
 .stage .fr .wl #wlt::before,.stage .fr .wl #wlt::after{font-size:.55em;vertical-align:.35em;margin:0 4px;text-shadow:none}.stage .fr .wl #wlt::before{content:"\2726";color:#ffb3dd}.stage .fr .wl #wlt::after{content:"\2727";color:#b48cf0}
+.stage .fr .wl::before,.stage .fr .wl::after{content:"";position:absolute;z-index:-1;border-radius:50%;background:#fff}
+.stage .fr .wl::before{width:52%;aspect-ratio:1;left:10%;top:-34%}
+.stage .fr .wl::after{width:42%;aspect-ratio:1;right:12%;top:-26%}
 @keyframes wlf{50%{transform:translate(-50%,calc(-50% - 4px))}}
 .stage .fr .wl:empty{display:none}
 </style>
@@ -129,7 +131,7 @@ main{position:relative;z-index:1;padding-top:calc(88px + env(safe-area-inset-top
 <div class="stage">
   <div class="fr">
     <img class="p" src="img/dress.webp" alt="おすみんのイラスト">
-    <p class="wl" id="wl"><svg viewBox="0 0 200 86" preserveAspectRatio="none" aria-hidden="true" fill="#fff"><ellipse cx="100" cy="43" rx="80" ry="27"/><circle cx="50" cy="34" r="20"/><circle cx="80" cy="25" r="22"/><circle cx="113" cy="22" r="23"/><circle cx="145" cy="28" r="20"/><circle cx="166" cy="40" r="17"/><circle cx="45" cy="56" r="17"/><circle cx="72" cy="63" r="18"/><circle cx="104" cy="65" r="19"/><circle cx="135" cy="63" r="18"/><circle cx="160" cy="56" r="16"/><circle cx="28" cy="45" r="16"/><circle cx="176" cy="46" r="16"/></svg><span id="wlt">ようこそ</span></p>
+    <p class="wl" id="wl"><span id="wlt">ようこそ</span></p>
     <img class="c" src="img/goth.webp" alt="">
     <img class="m" src="img/mascot.webp" alt="">
   </div>
